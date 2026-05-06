@@ -1,0 +1,11 @@
+{
+  "name": "genz-profile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GenZ-coded LinkedIn profile redesign prototype (static HTML).",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --bind 0.0.0.0",
+    "ip": "ipconfig getifaddr en0",
+    "tunnel": "ngrok http 8000"
+  }
+}

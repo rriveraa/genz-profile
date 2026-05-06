@@ -1,0 +1,3118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" id="themeColorMeta" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <!-- Figma html-to-design capture script — only active when URL hash contains
+       #figmacapture=... params; otherwise inert. Safe to leave in. -->
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <title>maya solano · in.</title>
+
+  <style>
+    /* ---------- TOKENS ---------- */
+    :root {
+      /* card colors — one saturated swatch per section. Hero is neutral white
+         to let content (name, photo, milestones) be the visual king. */
+      --c-hero:      #FFFFFF;   /* solid white card bg */
+      --c-hero-ink:  #1A1816;   /* dark text */
+      --c-hero-soft: #FCE0CC;   /* primary tile = lighter peach pastel */
+      --c-hero-tile: #E1ECF6;   /* secondary tile = lighter denim-blue pastel */
+      --c-hero-tile-ink: #1A1816;
+
+      --c-now:       #0E0B19;
+      --c-now-ink:   #FFFFFF;
+      --c-now-soft:  #1B1530;
+      --c-now-tile:  #E0DCFF;
+      --c-now-tile-ink: #1A1816;
+
+      --c-build:     #C7281A;
+      --c-build-ink: #FFFFFF;
+      --c-build-soft:#A91E10;
+      --c-build-tile:#FFD9C2;
+      --c-build-tile-ink: #1A1816;
+
+      --c-stack:     #F2EFE5;
+      --c-stack-ink: #1A1816;
+      --c-stack-soft:#FFFFFF;
+      --c-stack-tile:#1A1816;
+      --c-stack-tile-ink: #F2EFE5;
+
+      --c-vibes:     #F0D900;
+      --c-vibes-ink: #1A1816;
+      --c-vibes-soft:#DCC700;
+      --c-vibes-tile:#1A1816;
+      --c-vibes-tile-ink: #F0D900;
+
+      --c-slide:     #0A0908;
+      --c-slide-ink: #FFFFFF;
+      --c-slide-soft:#1A1816;
+      --c-slide-tile:#FF4D29;
+      --c-slide-tile-ink: #FFFFFF;
+
+      /* utility */
+      --ink:    #1A1816;
+      --ink-2:  #5C544A;
+      --ink-3:  #8A7F70;
+
+      /* shadows — warm ink, hue-matched, no colored glows */
+      --shadow-color: 28deg 30% 14%;
+      --elev-1:
+        0 1px 0 hsl(0 0% 100% / 0.5) inset,
+        0 1px 2px hsl(var(--shadow-color) / 0.05),
+        0 2px 6px hsl(var(--shadow-color) / 0.06),
+        0 6px 12px hsl(var(--shadow-color) / 0.06);
+      --elev-2:
+        0 1px 0 hsl(0 0% 100% / 0.5) inset,
+        0 4px 10px hsl(var(--shadow-color) / 0.08),
+        0 12px 24px hsl(var(--shadow-color) / 0.10),
+        0 24px 48px hsl(var(--shadow-color) / 0.10);
+
+      /* SF type scale */
+      --fs-micro:   10px;
+      --fs-tag:     11px;
+      --fs-meta:    12.5px;
+      --fs-body:    15px;
+      --fs-h3:      17px;
+      --fs-h2:      22px;
+      --fs-h1:      28px;
+      --fs-display: 56px;
+      --fs-mega:    72px;
+
+      /* spacing */
+      --pad-xs: 4px;
+      --pad-sm: 8px;
+      --pad-md: 12px;
+      --pad-lg: 16px;
+      --pad-xl: 24px;
+      --pad-2xl: 32px;
+
+      /* radii */
+      --r-xs:  6px;
+      --r-sm:  10px;
+      --r-md:  16px;
+      --r-lg:  22px;
+      --r-xl:  28px;
+      --r-2xl: 36px;
+      --r-pill: 999px;
+
+      /* motion */
+      --spring:      cubic-bezier(.34, 1.32, .42, 1);
+      --spring-soft: cubic-bezier(.22, 1, .36, 1);
+      --ease-out:    cubic-bezier(.2, .8, .2, 1);
+      --t-fast: .18s;
+      --t-base: .35s;
+      --t-snap: .55s;
+
+      /* SF font stack — Regular (400) and Medium (500) only */
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro", system-ui, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* ---------- RESET ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      font-weight: 400;
+      color: var(--ink);
+      background: #0F0D0A;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      letter-spacing: -0.01em;
+    }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; padding: 0; margin: 0; }
+
+    .sq { corner-shape: squircle; }
+
+    .ic { display: inline-grid; place-items: center; }
+    .ic svg { width: 100%; height: 100%; fill: currentColor; }
+
+    /* ---------- PHONE SHELL ---------- */
+    .stage {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+      background: #0F0D0A;
+    }
+    .phone {
+      width: min(393px, 100vw);
+      height: min(852px, calc(100dvh - 64px));
+      max-height: 900px;
+      position: relative;
+      background: var(--c-hero);
+      border-radius: 56px;
+      corner-shape: squircle;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 10px #0a0908,
+        0 60px 120px hsl(var(--shadow-color) / 0.55),
+        0 30px 60px hsl(var(--shadow-color) / 0.45);
+      isolation: isolate;
+      transition: background var(--t-base) var(--ease-out);
+    }
+    @media (max-width: 430px) {
+      /* On real mobile, keep body bg matched to the page so any safe-area
+         bleed under iOS chrome blends with the content (no dark bands). */
+      body { background: var(--c-hero); }
+      .stage { padding: 0; background: var(--c-hero); }
+      .phone {
+        width: 100vw; height: 100dvh; max-height: none;
+        border-radius: 0; box-shadow: none;
+      }
+      /* Hide the prototype's fake iOS chrome on real mobile so the device's
+         actual status bar / dynamic island / home indicator show through. */
+      .phone::before, .phone::after { display: none !important; }
+      .status-bar { display: none !important; }
+      /* Back-fab pinned to a fixed 12px from the top — no safe-area math, so
+         it sits at the top regardless of notch/island. Page content's padding-
+         top still uses env(safe-area-inset-top) to clear the iOS chrome. */
+      .back-fab {
+        top: 12px;
+      }
+      .phone .card-screen {
+        padding-top: calc(env(safe-area-inset-top, 12px) + 12px);
+        padding-bottom: calc(env(safe-area-inset-bottom, 8px) + 24px);
+      }
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 11px; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 34px;
+      background: #0a0908; border-radius: 999px;
+      z-index: 60; pointer-events: none;
+    }
+    .phone::after {
+      content: "";
+      position: absolute;
+      bottom: 8px; left: 50%; transform: translateX(-50%);
+      width: 134px; height: 5px;
+      background: rgba(255,255,255,0.55);
+      border-radius: 999px;
+      z-index: 60; pointer-events: none;
+      transition: background var(--t-base) var(--ease-out);
+    }
+    .phone[data-card="hero"]::after,
+    .phone[data-card="stack"]::after,
+    .phone[data-card="vibes"]::after,
+    .phone[data-card="suit"]::after { background: rgba(0,0,0,0.35); }
+
+    .status-bar {
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 54px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 28px 0;
+      font-size: 14px; font-weight: 500;
+      letter-spacing: -0.02em;
+      color: white;
+      z-index: 50; pointer-events: none;
+      transition: color var(--t-base) var(--ease-out);
+    }
+    .phone[data-card="hero"] .status-bar,
+    .phone[data-card="stack"] .status-bar,
+    .phone[data-card="vibes"] .status-bar,
+    .phone[data-card="suit"] .status-bar { color: var(--ink); }
+    .status-bar .right { display: flex; gap: 6px; align-items: center; }
+    .status-bar svg { width: 16px; height: 16px; }
+
+    /* ---------- SCROLL & SNAP ---------- */
+    .screen {
+      position: absolute; inset: 0;
+      overflow-y: auto; overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .screen::-webkit-scrollbar { width: 0; }
+
+    /* ---------- CARD GRID ----------
+       3-column grid creates the rhythm-break: heading/description align to col 2's
+       left edge, but the square photo bleeds across cols 1-2 wider than the eye
+       expects from the column rhythm above and below it. */
+    .card-screen[hidden] { display: none !important; }
+    .card-screen {
+      min-height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      padding: 70px 16px 44px;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns:
+        minmax(0, 0.7fr)    /* col 1 — narrow chrome lane (crumb/back/albums-label) */
+        minmax(0, 0.85fr)   /* col 2 — content-start lane (name/crowd/subtitle start here) */
+        minmax(0, 1fr);     /* col 3 — tile lane */
+      grid-template-rows:
+        auto    /* row 1: crumb / mega-name */
+        auto    /* row 2: back / crowd-row */
+        auto    /* row 3: square photo (cols 1-2) / tile-1 (col 3) */
+        auto    /* row 4: photo cont / tile-2 */
+        auto    /* row 5: albums-label / subtitle */
+        1fr     /* row 6: spacer */
+        auto;   /* row 7: ribbon */
+      column-gap: 14px;
+      row-gap: 22px;
+    }
+
+    /* CRUMB — section label, sits on same baseline as the face pile / count */
+    .crumb {
+      grid-column: 1; grid-row: 2;
+      align-self: center;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      color: rgba(255,255,255,0.55);
+      line-height: 1;
+    }
+
+    /* MEGANAME — huge name aligned to col 2's left edge, spans cols 2-3 */
+    .meganame {
+      grid-column: 2 / -1; grid-row: 1;
+      margin: 0;
+      font-weight: 500;
+      font-size: var(--fs-mega);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      color: var(--c-hero-ink);
+    }
+    .meganame .row { display: block; }
+
+    /* BACK FAB — floats top-left of phone shell, like a normal iOS app */
+    .back-fab {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      z-index: 56;
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      border-radius: var(--r-pill);
+      corner-shape: squircle;
+      color: white;
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      transition: background var(--t-fast) var(--ease-out), color var(--t-base) var(--ease-out), transform var(--t-fast) var(--spring);
+    }
+    .back-fab:hover { background: rgba(255,255,255,0.24); }
+    .back-fab:active { transform: scale(0.92); }
+    .back-fab .ic { width: 20px; height: 20px; }
+    .phone[data-card="hero"] .back-fab,
+    .phone[data-card="stack"] .back-fab,
+    .phone[data-card="vibes"] .back-fab,
+    .phone[data-card="suit"] .back-fab {
+      background: rgba(26,24,22,0.08);
+      color: var(--ink);
+    }
+    .phone[data-card="hero"] .back-fab:hover,
+    .phone[data-card="stack"] .back-fab:hover,
+    .phone[data-card="vibes"] .back-fab:hover,
+    .phone[data-card="suit"] .back-fab:hover {
+      background: rgba(26,24,22,0.16);
+    }
+    .phone[data-card="y2k"] .back-fab {
+      background: rgba(255,255,255,0.55);
+      color: var(--ink);
+    }
+    .phone[data-card="y2k"] .back-fab:hover {
+      background: rgba(255,255,255,0.7);
+    }
+    .phone[data-card="y2k"] .ellipsis-fab {
+      background: rgba(255,255,255,0.55);
+      color: var(--ink);
+    }
+    .phone[data-card="y2k"] .ellipsis-fab:hover { background: rgba(255,255,255,0.7); }
+    .phone[data-card="y2k"] .y2k-cta-ask,
+    .phone[data-card="y2k"] .y2k-cta-connect {
+      background: rgba(255,255,255,0.55);
+      color: var(--ink);
+    }
+    .phone[data-card="y2k"] .y2k-cta-ask:hover,
+    .phone[data-card="y2k"] .y2k-cta-connect:hover { background: rgba(255,255,255,0.7); }
+    .phone[data-card="y2k"] .y2k-cta-ask span { color: rgba(26,24,22,0.55); text-shadow: none; }
+    .phone[data-card="y2k"] .y2k-cta-ask .audio-wave { color: var(--ink); }
+
+    /* CROWD ROW — avatars + count, spans cols 2-3 */
+    .crowd {
+      grid-column: 2 / -1; grid-row: 2;
+      display: flex; align-items: center; justify-content: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+    }
+    .crowd .stack {
+      display: flex;
+      align-items: center;
+    }
+    .crowd .stack .m {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      margin-left: -6px;
+      box-shadow: 0 0 0 2px var(--card-bg);
+    }
+    .crowd .stack .m:first-child { margin-left: 0; }
+    .crowd .ppl strong { font-weight: 500; color: white; }
+
+    /* HERO PHOTO — square, spans cols 1-2 to break column rhythm */
+    .hero-photo {
+      grid-column: 1 / span 2; grid-row: 3 / span 2;
+      aspect-ratio: 1 / 1;
+      border-radius: 24px;
+      corner-shape: squircle;
+      overflow: hidden;
+      position: relative;
+      background: #1A1416 center/cover no-repeat;
+      box-shadow: var(--elev-1);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-radius .5s var(--spring-soft);
+    }
+    .hero-photo.playing {
+      border-radius: 50%;
+      corner-shape: round;
+    }
+    .hero-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: contrast(1.05) saturate(0.9);
+      transition: opacity .35s var(--ease-out);
+    }
+    .hero-photo.playing img { opacity: 0; }
+    /* Single voice video — positioned at phone level (NOT inside hero-photo)
+       so it survives the scroll out of slide 1. JS animates its position +
+       size + radius via transform/width/height between two states:
+         - state-hero: overlays the hero-photo as a 50% circle
+         - state-mini: 54px circle anchored above the connect button
+       Same element = preserves user-gesture audio authorization. */
+    .voice-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      z-index: 57;
+      border-radius: 50%;
+      overflow: visible;
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, width, height;
+      transition:
+        transform .55s var(--spring-soft),
+        width .55s var(--spring-soft),
+        height .55s var(--spring-soft),
+        opacity .35s var(--ease-out),
+        filter .35s var(--ease-out);
+    }
+    .voice-video.shown {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .voice-video > video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+      transform: translateZ(0);
+    }
+    .voice-video.state-mini {
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.22));
+    }
+    .voice-video.state-mini > video {
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.95);
+    }
+    /* Progress ring — sits just outside the video edge, 1.5px non-scaling
+       stroke so it stays the same visual weight at hero AND mini sizes. */
+    .voice-progress {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transform: rotate(-90deg);
+      overflow: visible;
+    }
+    .voice-progress-track {
+      stroke: rgba(255,255,255,0.22);
+      stroke-width: 1.5;
+    }
+    .voice-progress-fill {
+      stroke: rgba(255,255,255,0.95);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-dasharray: 100 100;
+      stroke-dashoffset: 100;
+      transition: stroke-dashoffset .12s linear;
+    }
+    .voice-chip {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px 6px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.42);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
+      color: #FFFFFF;
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      pointer-events: none;
+      transition: opacity .25s var(--ease-out), transform .25s var(--ease-out);
+    }
+    .voice-chip .pulse {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #FF3B30;
+      animation: voice-pulse 1.6s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes voice-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(255,59,48,0.6); }
+      50%      { opacity: 0.7; transform: scale(0.85); box-shadow: 0 0 0 6px rgba(255,59,48,0); }
+    }
+    .hero-photo.playing .voice-chip {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .hero-photo .duotone {
+      position: absolute; inset: 0;
+      mix-blend-mode: color;
+      pointer-events: none;
+    }
+    .phone[data-card="hero"] .hero-photo .duotone { opacity: 0; }
+    .phone[data-card="now"]  .hero-photo .duotone { background: var(--c-now);  opacity: 0.55; }
+    .phone[data-card="build"] .hero-photo .duotone { background: var(--c-build); opacity: 0.55; }
+    .phone[data-card="stack"] .hero-photo .duotone { background: var(--c-stack); mix-blend-mode: lighten; opacity: 0.0; }
+    .phone[data-card="vibes"] .hero-photo .duotone { background: var(--c-vibes); opacity: 0.55; }
+    .phone[data-card="slide"] .hero-photo .duotone { background: var(--c-slide); opacity: 0.45; }
+
+    /* TILES — col 3 (narrow lane next to the square photo) */
+    .tile-listen, .tile-add {
+      grid-column: 3;
+      border-radius: 24px;
+      corner-shape: squircle;
+      padding: 14px;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+      min-height: 0;
+      transition: transform var(--t-fast) var(--spring), background var(--t-fast) var(--ease-out);
+    }
+    .tile-listen:active, .tile-add:active { transform: scale(0.98); }
+    .tile-listen {
+      grid-row: 3;
+      background: var(--c-hero-soft);
+      color: var(--c-hero-ink);
+    }
+    .tile-add {
+      grid-row: 4;
+      background: var(--c-hero-tile);
+      color: var(--c-hero-tile-ink);
+    }
+    .tile-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      corner-shape: squircle;
+      background: rgba(255,255,255,0.18);
+      display: grid; place-items: center;
+      margin-bottom: 6px;
+    }
+    .tile-add .tile-icon { background: rgba(26,24,22,0.10); }
+    .card-hero .tile-listen .tile-icon { background: rgba(26,24,22,0.10); }
+    .tile-icon .ic { width: 16px; height: 16px; }
+
+    /* Audio waveform — adapted from Rachel McGrane's CodePen (VexWdX).
+       Half-wave: 5 SVG bars (short → tall → short, one complete hump),
+       each pulsing scaleY 1↔0.7 with a 0.15s stagger across bars. */
+    .audio-wave {
+      width: 14px;
+      height: 20px;
+      fill: currentColor;
+      overflow: visible;
+    }
+    .audio-wave path {
+      transform-origin: 50% 50%;
+      animation: aw-pulse 1s ease-in-out infinite;
+    }
+    .audio-wave path:nth-child(1) { animation-delay: 0.15s; }
+    .audio-wave path:nth-child(2) { animation-delay: 0.30s; }
+    .audio-wave path:nth-child(3) { animation-delay: 0.45s; }
+    .audio-wave path:nth-child(4) { animation-delay: 0.60s; }
+    .audio-wave path:nth-child(5) { animation-delay: 0.75s; }
+
+    @keyframes aw-pulse {
+      0%, 100% { transform: scaleY(1); }
+      50%      { transform: scaleY(0.7); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .audio-wave path { animation: none !important; }
+    }
+    .tile-label {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+
+    /* ALBUMS LABEL + SUBTITLE — describing block */
+    .albums-label {
+      grid-column: 1; grid-row: 5;
+      align-self: start;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: -0.005em;
+      line-height: 1;
+      padding-top: 4px;
+    }
+    .subtitle {
+      grid-column: 2 / -1; grid-row: 5;
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.018em;
+      color: var(--c-hero-ink);
+    }
+    .subtitle .quiet { color: rgba(255,255,255,0.55); font-weight: 400; }
+
+    /* RIBBON — milestone timeline. Columns align to bottom; tiles stack upward. */
+    .ribbon {
+      grid-column: 1 / -1; grid-row: 7;
+      display: flex; gap: 6px;
+      align-items: flex-end;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin: 0 -22px;
+      padding: 8px 22px 4px 18px;
+      scroll-padding-inline-start: 18px;
+    }
+    .ribbon::-webkit-scrollbar { display: none; }
+    .ribbon .yr {
+      flex-shrink: 0;
+      width: 48px;
+      scroll-snap-align: start;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 8px;
+      transition: transform var(--t-fast) var(--spring);
+    }
+    .ribbon .yr .thumb {
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      corner-shape: squircle;
+      box-shadow:
+        0 1px 2px hsl(var(--shadow-color) / 0.06),
+        0 4px 10px hsl(var(--shadow-color) / 0.07);
+      overflow: hidden;
+      background: var(--card-bg) center/cover no-repeat;
+      display: grid; place-items: center;
+      color: white;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: -0.04em;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* Logo tiles are full circles. Override inherited corner-shape: squircle
+       on the base .thumb so 50% border-radius renders as a true circle. */
+    .ribbon .yr .thumb.thumb-logo {
+      border-radius: 50%;
+      corner-shape: round;
+    }
+
+    /* ---------- HERO CARD overrides ---------- */
+    /* 8px column gap matches photo↔tile-stack spacing to the 8px vertical gap between tiles;
+       row gap stays 24px for the rest of the hero rhythm. Col 3 fixed to 100px so the 246-px
+       photo fits in cols 1-2 and the tile lane is exactly the tile width.
+       Card always fits the viewport: 1fr spacer absorbs slack, overflow hidden
+       prevents inner scroll if content is taller than the available height. */
+    .card-hero {
+      padding-left: 16px;
+      padding-right: 16px;
+      column-gap: 8px;
+      row-gap: 24px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 100px;
+      /* No 1fr spacer — let rows flow naturally so the ribbon sits right under
+         the subtitle with the normal row-gap, not pushed to the card bottom. */
+      grid-template-rows: auto auto auto auto auto auto auto;
+      max-height: 100%;
+      overflow: hidden;
+    }
+    /* Photo: explicit 246×246 perfect circle, face-cropped. */
+    .card-hero .hero-photo {
+      width: 246px;
+      height: 246px;
+      border-radius: 50%;
+      corner-shape: round;
+      box-shadow: none;
+      justify-self: center;
+    }
+    .card-hero .hero-photo img {
+      object-position: 35% 22%;
+    }
+
+    /* Stack Connect + Ask tiles with a fixed 8px vertical gap (not grid row-gap,
+       which would also affect rows shared with the photo). */
+    .card-hero .hero-tile-stack {
+      grid-column: 3;
+      grid-row: 3 / span 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      justify-self: center;
+    }
+
+    /* Tiles become 100×100 circles, stacked, with centered icon-over-label
+       composition. Tile-listen (top) = Connect (black). Tile-add (bottom)
+       = Ask about me (electric purple). */
+    .card-hero .tile-listen,
+    .card-hero .tile-add {
+      width: 100px; height: 100px;
+      min-height: 0;
+      border-radius: 50%;
+      corner-shape: round;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+    }
+    .card-hero .tile-listen { background: #1A1816; color: #FFFFFF; }
+    .card-hero .tile-add    { background: #4900F3; color: #FFFFFF; }
+    .card-hero .tile-listen .tile-icon,
+    .card-hero .tile-add .tile-icon {
+      background: transparent;
+      width: 24px; height: 24px;
+      margin-bottom: 0;
+    }
+    .card-hero .tile-listen .tile-icon .ic,
+    .card-hero .tile-add .tile-icon .ic { width: 22px; height: 22px; }
+    .card-hero .tile-listen .tile-label,
+    .card-hero .tile-add .tile-label {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 13px;
+      letter-spacing: -0.005em;
+      color: rgba(255,255,255,0.92);
+    }
+
+    /* Hero shows "Experience" as the description row's left label. */
+
+    /* Figma "Career milestones" (node 7:1435): Experience top-left; year columns
+       in one strip with 8px gutters, bottoms aligned (items-end). Scroll lives
+       on the outer .ribbon so the label and years scroll together — label gets
+       pushed out of view as the user pans right. Padding-top gives the photo-
+       stack .back enough vertical breathing room so it never clips. */
+    .card-hero .ribbon {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      /* Bleed 16px past the card's right padding so scrolling content flows
+         all the way to the screen edge — no white gutter clip on the right. */
+      margin: 0 -16px 0 0;
+      padding: 8px 0 4px 0;
+      -webkit-overflow-scrolling: touch;
+      /* Lock touch to horizontal — prevents the unintended vertical pan that
+         CSS spec causes when overflow-x is auto/scroll. */
+      touch-action: pan-x;
+      overscroll-behavior-x: contain;
+    }
+    .card-hero .ribbon::-webkit-scrollbar { display: none; }
+    /* ribbon-years dissolves — its .yr children become direct flex children of
+       .ribbon so they participate in the same horizontal scroll as the label. */
+    .card-hero .ribbon .ribbon-years {
+      display: contents;
+    }
+    /* Width matches col 1 + column-gap so the first year column starts at col 2
+       left — same vertical scan line as the subtitle. align-self: flex-start
+       positions "Experience" at the top of the ribbon, aligned with the topmost
+       tile of the tallest column. scroll-snap-align: start makes scrollLeft=0
+       a valid snap target so the default view shows the label. */
+    .card-hero .ribbon-label {
+      flex-shrink: 0;
+      width: calc((100% - 100px - 16px) / 2);
+      padding: 8px 0 0 0;
+      align-self: flex-start;
+      color: rgba(0, 0, 0, 0.9);
+      letter-spacing: -0.005px;
+      line-height: 13px;
+      scroll-snap-align: start;
+    }
+    .card-hero .ribbon .yr {
+      padding: 0 4px;
+      width: 56px;
+      box-sizing: border-box;
+    }
+    .card-hero .ribbon .yr .y {
+      margin-top: 0;
+      font-size: 11.02px;
+      letter-spacing: 0.22px;
+    }
+    .card-hero .ribbon .thumb-logo.mono-pentagram {
+      --mono-bg: #e7312a;
+      --mono-fg: #ffffff;
+    }
+
+    /* "Experience" label — default: bottom-aligned with ribbon (non-hero cards). */
+    .ribbon-label {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+      padding: 0 12px 14px 0;
+      align-self: flex-end;
+    }
+
+    /* LinkedIn "Joined" milestone — white circle, LinkedIn brand-color glyph. */
+    .thumb-logo.mono-linkedin { --mono-bg: #FFFFFF; --mono-fg: #0077B5; }
+    .thumb-logo.mono-linkedin svg.li-glyph {
+      width: 18px; height: 18px;
+      fill: currentColor;
+    }
+    .ribbon .yr .thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    /* Logo tile — progressive enhancement. Monogram squircle by default;
+       upgrades to a real brand logo from gilbarbara/logos if the SVG loads.
+       Default: white surface with 1px black border, no shadow. */
+    .ribbon .yr .thumb.thumb-logo {
+      background: #FFFFFF;
+      color: var(--mono-fg, var(--ink));
+      font-family: var(--font);
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: -0.04em;
+      box-shadow: 0 0 0 1px #1A1816;
+      transition: background var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+    }
+    /* Brand-bg variant (Pentagram red, Spotify green): drop the black border,
+       use the brand color as default surface — image fills on load. */
+    .ribbon .yr .thumb.thumb-logo.bleed-when-brand {
+      background: var(--mono-bg, var(--card-bg));
+      box-shadow: none;
+    }
+    .ribbon .yr .thumb.thumb-logo::before {
+      content: attr(data-letter);
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      transition: opacity var(--t-base) var(--ease-out);
+      z-index: 1;
+    }
+    .ribbon .yr .thumb.thumb-logo .brand-mark {
+      position: absolute;
+      inset: 5px;
+      width: calc(100% - 10px);
+      height: calc(100% - 10px);
+      object-fit: contain;
+      opacity: 0;
+      transition: opacity var(--t-base) var(--ease-out);
+      z-index: 2;
+    }
+    .ribbon .yr .thumb.thumb-logo.has-brand {
+      background: #FFFFFF;
+    }
+    .ribbon .yr .thumb.thumb-logo.has-brand::before { opacity: 0; }
+    .ribbon .yr .thumb.thumb-logo.has-brand .brand-mark { opacity: 1; }
+
+    /* GitHub milestone — local Octocat; always visible (no monogram layer). */
+    .ribbon .yr .thumb.thumb-logo.mono-github {
+      --mono-bg: #0d1117;
+      --mono-fg: #ffffff;
+      background: var(--mono-bg);
+      box-shadow: 0 0 0 1px #1a1816;
+    }
+    .ribbon .yr .thumb.thumb-logo.mono-github::before {
+      display: none;
+    }
+    .ribbon .yr .thumb.thumb-logo.mono-github .brand-mark {
+      opacity: 1;
+      inset: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      object-fit: contain;
+    }
+    .ribbon .yr .thumb.thumb-logo.mono-github.has-brand {
+      background: var(--mono-bg);
+    }
+
+    /* Logos that already have their own bg color (Pentagram red, Spotify black)
+       look better full-bleed instead of contained on a white square. */
+    .ribbon .yr .thumb.thumb-logo.bleed-when-brand.has-brand { background: transparent; }
+    .ribbon .yr .thumb.thumb-logo.bleed-when-brand.has-brand .brand-mark {
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* RISD's source PNG has a lot of internal whitespace around the lettermark,
+       so scale up to fill more of the squircle. White image bg blends with tile bg. */
+    .ribbon .yr .thumb.thumb-logo.mono-risd.has-brand .brand-mark {
+      transform: scale(1.5);
+      transform-origin: center;
+    }
+
+    /* Hero ribbon — photo stack effect (polaroid behind front). The .back img
+       is added at hydrate time as a clone of the .front img so we don't have
+       to duplicate every <img data-img="..."> in the HTML. */
+    .card-hero .ribbon .yr .thumb:not(.thumb-logo):not(.empty) {
+      background: transparent;
+      overflow: visible;
+      border-radius: 4px;
+      box-shadow: none;
+    }
+    .card-hero .ribbon .yr .thumb:not(.thumb-logo):not(.empty) img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+      corner-shape: squircle;
+    }
+    .card-hero .ribbon .yr .thumb:not(.thumb-logo):not(.empty) img.front {
+      z-index: 2;
+      box-shadow:
+        0 1px 2px rgba(0,14,25,0.18),
+        0 4px 4px rgba(0,14,25,0.16),
+        0 8px 5px rgba(0,14,25,0.09);
+    }
+    .card-hero .ribbon .yr .thumb:not(.thumb-logo):not(.empty) img.back {
+      z-index: 1;
+      top: -2px;
+      left: -2px;
+      transform: rotate(7.84deg);
+      box-shadow:
+        0 1px 2px rgba(0,14,25,0.18),
+        0 4px 4px rgba(0,14,25,0.16),
+        0 8px 5px rgba(0,14,25,0.09);
+    }
+
+    .thumb-logo.mono-risd      { --mono-bg: #1A1816; --mono-fg: #F2EFE5; }
+    .thumb-logo.mono-pentagram { --mono-bg: #C7281A; --mono-fg: #FFFFFF; }
+    .thumb-logo.mono-spotify   { --mono-bg: #1DB954; --mono-fg: #0A2E18; }
+    .thumb-logo.mono-whisper   { --mono-bg: #8B7FFF; --mono-fg: #1A1816; }
+
+    /* ---------- CARD-SUIT (Slide 3: Human Suit / connected accounts) ----------
+       Bento grid of conversational Wrapped-style stat tiles. Each tile has an
+       app-icon + Maya avatar overlap, a small caption, and a big sentence with
+       inline bold numbers + trend arrows. */
+    .card-suit {
+      background: #FFFFFF;
+      color: #1A1816;
+      padding-top: 90px;
+      row-gap: 24px;
+    }
+    @media (max-width: 430px) {
+      .phone .card-screen.card-suit {
+        padding-top: calc(env(safe-area-inset-top, 12px) + 70px);
+      }
+    }
+    .card-suit .meganame {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      color: #1A1816;
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.064em;
+    }
+    .card-suit .suit-bento {
+      grid-column: 1 / -1;
+      grid-row: 2 / span 6;
+      margin-top: 4px;
+    }
+
+    /* Bento grid */
+    .suit-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: max-content;
+      align-content: start;
+      column-gap: 4px;
+      row-gap: 8px;
+      width: 100%;
+    }
+    .suit-tile {
+      background: #FFFFFF;
+      border-radius: 12px;
+      corner-shape: squircle;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      box-shadow:
+        0 3px 7px rgba(0,0,0,0.05),
+        0 12px 12px rgba(0,0,0,0.04),
+        0 27px 16px rgba(0,0,0,0.02),
+        0 -20px 19px rgba(0,0,0,0.02);
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+    .suit-tile.span-2 { grid-column: span 2; aspect-ratio: 2.06; }
+
+    /* Brand chip — 24×24 rounded square, consistent across all tiles */
+    .suit-app-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .suit-app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .suit-app-icon svg { width: 14px; height: 14px; }
+
+    /* Brand-color chips */
+    .ai-tiktok    { background: #000000; color: #FFFFFF; }
+    .ai-spotify   { background: #1DB954; color: #0A2E18; }
+    .ai-github    { background: #0D1117; color: #FFFFFF; }
+    .ai-fable     { background: #F4EAD5; color: #5C3B1E; }
+    .ai-instagram { background: linear-gradient(135deg, #FFD600, #FF1493 50%, #5B5BFF); color: #FFFFFF; }
+    .ai-arena     { background: #FFFFFF; color: #1A1816; box-shadow: 0 0 0 1px #1A1816; }
+
+    /* Meta block — caption + title + sub at the bottom of each tile */
+    .tile-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      margin-top: auto;
+    }
+    .tile-caption {
+      font-size: 10.5px;
+      line-height: 1.2;
+      color: rgba(26,24,22,0.42);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .tile-title {
+      font-size: 15px;
+      line-height: 1.18;
+      letter-spacing: -0.018em;
+      color: #1A1816;
+      font-weight: 500;
+      margin: 0;
+    }
+    .tile-sub {
+      font-size: 12.5px;
+      line-height: 1.2;
+      letter-spacing: -0.005em;
+      color: rgba(26,24,22,0.5);
+      font-weight: 400;
+      margin: 0;
+    }
+
+    /* Tile header — chip in top-right corner */
+    .tile-chip-tr {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+    }
+
+    /* Inner bottom row inside an image-tile — small brand chip (left) +
+       label pill (right). Sits at the bottom over the photo. */
+    .tile-foot {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .tile-foot .suit-app-icon { width: 24px; height: 24px; border-radius: 4px; padding: 0; background: transparent; box-shadow: none; }
+    .tile-foot .suit-app-icon svg { width: 14px; height: 14px; }
+    .tile-foot .suit-app-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+    .tile-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+    }
+    .tile-pill.dark-on-light {
+      background: rgba(0,0,0,0.08);
+      color: rgba(26,24,22,0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* Image-only tile — lets a photo bleed edge-to-edge inside the white
+       outer card with a 4px frame. */
+    .tile-photo {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1A1416;
+    }
+    .tile-photo > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .suit-tile.tile-image {
+      padding: 4px;
+      gap: 0;
+    }
+
+    /* ARE.NA — hero (wide), main image left + thumbnail peeking right */
+    .tile-arena .ar-row {
+      flex: 1;
+      display: flex;
+      gap: 4px;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .tile-arena .ar-main {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1A1416;
+    }
+    .tile-arena .ar-main > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tile-arena .ar-thumb {
+      position: relative;
+      width: 104px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1A1416;
+    }
+    .tile-arena .ar-thumb > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tile-arena .ar-sliver {
+      position: relative;
+      width: 18px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #555;
+    }
+    .tile-arena .ar-sliver > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* SPOTIFY tile — light gray frame, "Espresso/Sabrina Carpenter" text on top,
+       singer album art as a circle overflowing from the bottom, brand chip +
+       "On repeat" pill at bottom. */
+    .tile-spotify .sp-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.06);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 10px 10px;
+      box-sizing: border-box;
+    }
+    .tile-spotify .sp-text {
+      text-align: center;
+      z-index: 2;
+    }
+    .tile-spotify .sp-track {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.018em;
+      color: #000000;
+      line-height: 17.7px;
+      margin: 0;
+    }
+    .tile-spotify .sp-artist {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.018em;
+      color: rgba(0,0,0,0.6);
+      line-height: 17.7px;
+      margin: 4px 0 0 0;
+    }
+    .tile-spotify .sp-album {
+      position: absolute;
+      top: 65px;
+      left: 50%;
+      width: 202px;
+      height: 202px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      overflow: hidden;
+      background:
+        /* spindle hole */
+        radial-gradient(circle at 50% 50%, #FFFFFF 0 2.5px, transparent 2.6px),
+        /* concentric grooves on the vinyl */
+        repeating-radial-gradient(
+          circle at 50% 50%,
+          rgba(255,255,255,0.04) 0 1px,
+          transparent 1px 4px
+        ),
+        /* base vinyl color */
+        radial-gradient(circle at 30% 30%, #2A2624 0%, #0A0908 70%);
+      animation: sp-spin 7s linear infinite;
+      will-change: transform;
+    }
+    .tile-spotify .sp-album .sp-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 56%;
+      height: 56%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      overflow: hidden;
+      background: #343434;
+    }
+    .tile-spotify .sp-album .sp-label img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tile-spotify .sp-album .sp-label::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #0A0908;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.6);
+    }
+    @keyframes sp-spin {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to   { transform: translateX(-50%) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tile-spotify .sp-album { animation: none; }
+    }
+
+    /* GITHUB — wide tile with inner stage matching the photo-tile pattern */
+    .tile-github .gh-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tile-github .gh-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 10px 4px;
+      box-sizing: border-box;
+    }
+    .tile-github .gh-graph {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, 14px);
+      grid-auto-rows: 14px;
+      gap: 2px;
+      width: 100%;
+      flex: 1;
+      align-content: center;
+      justify-content: center;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+    .tile-github .gh-cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: rgba(13,17,23,0.06);
+    }
+    .tile-github .gh-cell.l1 { background: #9be9a8; }
+    .tile-github .gh-cell.l2 { background: #40c463; }
+    .tile-github .gh-cell.l3 { background: #30a14e; }
+    .tile-github .gh-cell.l4 { background: #216e39; }
+    .tile-github .gh-caption {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.018em;
+      color: rgba(0,0,0,0.6);
+      text-align: center;
+      margin: 0;
+      padding: 6px 10px 10px;
+      line-height: 17.7px;
+    }
+
+    /* ---------- CARD-Y2K (Slide 2: scroll-driven zoom into project) ----------
+       Scroll-driven zoom: card is 240vh tall. Section A (zoom scene) is sticky
+       and the circle scales 1 → ~4.5 as user scrolls. Once filled, section B
+       (content) flows under with the title + horizontal step carousel. */
+    .card-y2k {
+      background: #0A0908;
+      color: #F4EFE6;
+      display: block;
+      padding: 0;
+      margin: 0;
+      grid-template-columns: none;
+      grid-template-rows: none;
+      max-height: none;
+      min-height: 0;
+      overflow: visible;
+      scroll-snap-stop: normal;
+    }
+    /* Override the global mobile card-padding for y2k — we need the sticky
+       container to start at viewport top so the circle is truly centered. */
+    .phone .card-screen.card-y2k {
+      padding: 0;
+    }
+
+    /* SCENE — sticky stage hosts the zoom THEN the entered state with a
+       horizontal step carousel driven by continued vertical scroll. 280vh:
+         0-22%   zoom (one-swipe)
+         22-32%  content fade in (avatar + title + subtitle)
+         32-100% horizontal step transitions (4 steps over 68% of scroll) */
+    .y2k-zoom-scene {
+      position: relative;
+      height: 280dvh;
+    }
+    .y2k-zoom-sticky {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Background marquee — staggered "PROJECTS" text in dark gray, sits
+       behind the circle on the black canvas during the pre-zoom state. */
+    .y2k-bg-marquee {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+    }
+    .y2k-bg-marquee .bgm-row {
+      font-family: var(--font);
+      font-size: 64px;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 64px;
+      color: #1A1A1A;
+      white-space: nowrap;
+      width: 200%;
+    }
+    .y2k-bg-marquee .bgm-row:nth-child(odd)  { transform: translateX(-12%); }
+    .y2k-bg-marquee .bgm-row:nth-child(even) { transform: translateX(-28%); }
+    .y2k-circle {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    /* Outer container holds the 320 video PLUS a 38px ring for the curved text.
+       margin-bottom shifts the grid-centered circle UP within its sticky parent. */
+    .y2k-circle > .y2k-circle-inner {
+      width: 396px;
+      height: 396px;
+      position: relative;
+      margin-bottom: 120px;
+      transform: scale(var(--zoom-scale, 1));
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .y2k-curved {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: y2k-spin 28s linear infinite;
+    }
+    .y2k-curved text {
+      font-family: var(--font);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      fill: #F4EFE6;
+    }
+    @keyframes y2k-spin {
+      to { transform: rotate(360deg); }
+    }
+    .y2k-loop {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      top: 38px;
+      left: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #1A1416;
+    }
+    /* Hide the curved text once we're zoomed in past ~70% (small detail) */
+    .y2k-zoom-scene .y2k-curved {
+      opacity: var(--zoom-curved-opacity, 1);
+      transition: opacity .2s ease-out;
+    }
+
+    /* ENTERED-STATE OVERLAY — fixed avatar/title/subtitle + horizontal step
+       carousel. Avatar/title/sub stay anchored, step content slides L←R as
+       user continues scrolling vertically. */
+    .y2k-content {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: var(--content-opacity, 0);
+      transition: opacity .15s linear;
+      will-change: opacity;
+    }
+    .y2k-content > * { pointer-events: auto; }
+
+    /* Section dropdown — pill at top center, replaces avatar on slides 2+.
+       Label updates per active card; tap (future) opens a section picker. */
+    .section-dropdown {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      z-index: 56;
+      height: 38px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      border-radius: 999px;
+      corner-shape: squircle;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: rgba(0,0,0,0.8);
+      background: rgba(0,0,0,0.08);
+      backdrop-filter: blur(17px) saturate(140%);
+      -webkit-backdrop-filter: blur(17px) saturate(140%);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -10px);
+      transition:
+        opacity .55s var(--spring-soft),
+        transform .55s var(--spring-soft),
+        background var(--t-fast) var(--ease-out);
+    }
+    .section-dropdown:active { transform: translate(-50%, 0) scale(0.96); }
+    .section-dropdown .dd-chevron { width: 16px; height: 16px; flex-shrink: 0; }
+    /* Slot-roll label: new label slides up from below as old leaves upward,
+       creating a counter-style transition tied to scroll-snap momentum. */
+    .section-dropdown .dd-clip {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      height: 13px;
+      line-height: 13px;
+      overflow: hidden;
+      transition: width .55s var(--spring-soft);
+    }
+    .section-dropdown .dd-clip > .dd-label {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+      transform: translateY(0);
+      opacity: 1;
+      transition:
+        transform .55s var(--spring-soft),
+        opacity .35s var(--ease-out);
+      will-change: transform, opacity;
+    }
+    .section-dropdown .dd-clip > .dd-label.dd-entering {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    .section-dropdown .dd-clip > .dd-label.dd-active {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .section-dropdown .dd-clip > .dd-label.dd-leaving {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    .phone:not([data-card="hero"]) .section-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+    /* Y2K case study — light glass + dark text on busy bg */
+    .phone[data-card="y2k"] .section-dropdown {
+      background: rgba(255,255,255,0.55);
+      color: var(--ink);
+    }
+    .phone[data-card="y2k"] .section-dropdown:hover { background: rgba(255,255,255,0.7); }
+    /* Dark cards (now, slide, build) — white glass + white text */
+    .phone[data-card="now"] .section-dropdown,
+    .phone[data-card="slide"] .section-dropdown,
+    .phone[data-card="build"] .section-dropdown {
+      background: rgba(255,255,255,0.16);
+      color: white;
+    }
+
+    /* Ellipsis FAB — top-right mirror of back-fab. Persistent across slides 2+. */
+    .ellipsis-fab {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      z-index: 56;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      color: white;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition:
+        background var(--t-fast) var(--ease-out),
+        opacity .55s var(--spring-soft),
+        transform .55s var(--spring-soft);
+    }
+    .ellipsis-fab:hover { background: rgba(255,255,255,0.22); }
+    .ellipsis-fab:active { transform: scale(0.92); }
+    .ellipsis-fab .ic { width: 20px; height: 20px; }
+    .phone:not([data-card="hero"]) .ellipsis-fab {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .phone[data-card="suit"] .ellipsis-fab {
+      background: rgba(26,24,22,0.08);
+      color: var(--ink);
+    }
+    .phone[data-card="suit"] .ellipsis-fab:hover { background: rgba(26,24,22,0.16); }
+
+    /* Bottom CTA bar — Ask box (left, flex-1) + Connect circular icon-only
+       (right). Persistent across slides 2+, hidden on slide 1 (hero). Slides
+       up + fades in with the same soft spring as the top FABs. */
+    .y2k-cta-bar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+      z-index: 56;
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition:
+        opacity .55s var(--spring-soft),
+        transform .55s var(--spring-soft);
+    }
+    .phone:not([data-card="hero"]) .y2k-cta-bar {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .y2k-cta-ask,
+    .y2k-cta-connect {
+      position: relative;
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      transition: transform var(--t-fast) var(--spring), background var(--t-fast) var(--ease-out);
+    }
+    .y2k-cta-ask:hover,
+    .y2k-cta-connect:hover { background: rgba(255,255,255,0.24); }
+    .phone[data-card="suit"] .y2k-cta-ask,
+    .phone[data-card="suit"] .y2k-cta-connect {
+      background: rgba(26,24,22,0.06);
+      color: var(--ink);
+    }
+    .phone[data-card="suit"] .y2k-cta-ask:hover,
+    .phone[data-card="suit"] .y2k-cta-connect:hover { background: rgba(26,24,22,0.12); }
+    .phone[data-card="suit"] .y2k-cta-ask span { color: rgba(26,24,22,0.55); text-shadow: none; }
+    .phone[data-card="suit"] .y2k-cta-ask .audio-wave { color: var(--ink); }
+
+    .y2k-cta-ask {
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      cursor: text;
+    }
+    .y2k-cta-ask span {
+      color: rgba(255, 255, 255, 0.7);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+    }
+    .y2k-cta-ask .audio-wave {
+      width: 18px;
+      height: 14px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .y2k-cta-connect {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .y2k-cta-connect:active { transform: scale(0.94); }
+    .y2k-cta-connect .ic { width: 20px; height: 20px; }
+
+    /* Title block — Y2K / Generator stacked at 56px, knockout bgs. */
+    .y2k-title-block {
+      position: absolute;
+      top: 378px;
+      left: 0;
+      width: 100%;
+      padding: 0 16px 0 122px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      box-sizing: border-box;
+    }
+    .y2k-title-block .kn {
+      background: #FFFFFF;
+      color: #000000;
+      font-family: var(--font);
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 48px;
+      letter-spacing: -0.064em;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0;
+    }
+    .y2k-title-block .y2k-sub {
+      background: #FFFFFF;
+      color: #000000;
+      font-family: var(--font);
+      font-size: 12.5px;
+      letter-spacing: -0.013em;
+      font-weight: 400;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      padding: 0 0.145px;
+    }
+
+    /* Step stage — 4 step rows in a horizontal track, translateX driven by
+       scroll progress. Anchored at top: 534 per Figma. */
+    .y2k-step-stage {
+      position: absolute;
+      top: 534px;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+    }
+    .y2k-step-track {
+      display: flex;
+      width: 400vw;
+      transform: translateX(var(--steps-x, 0));
+      will-change: transform;
+    }
+    .y2k-step-row {
+      width: 100vw;
+      flex-shrink: 0;
+      padding: 0 16px;
+      box-sizing: border-box;
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+    .y2k-step-num {
+      background: #FFFFFF;
+      color: rgba(0,0,0,0.9);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      line-height: 13px;
+      padding: 1px 0;
+      flex-shrink: 0;
+      white-space: pre-line;
+      align-self: flex-start;
+    }
+    .y2k-step-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .y2k-step-text .y2k-step-primary,
+    .y2k-step-text .y2k-step-secondary {
+      background: #FFFFFF;
+      color: #000000;
+      font-family: var(--font);
+      letter-spacing: -0.018em;
+      margin: 0;
+      padding: 0;
+    }
+    .y2k-step-text .y2k-step-primary {
+      font-size: 22px;
+      line-height: 25.2px;
+      font-weight: 400;
+      color: #000000;
+    }
+    .y2k-step-text .y2k-step-secondary {
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 400;
+      color: rgba(0,0,0,0.8);
+    }
+
+    /* Title block */
+    .y2k-title-block {
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .y2k-title-block h2 {
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      margin: 0;
+    }
+    .y2k-sub {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .y2k-tag {
+      color: rgba(244,239,230,0.6);
+    }
+    .y2k-stat {
+      color: #0A0908;
+      font-weight: 500;
+      background: #FF3D9A;
+      padding: 3px 9px;
+      border-radius: 999px;
+      corner-shape: squircle;
+    }
+
+    /* Horizontal step carousel — 4 cards, scroll-snap aligned. */
+    .y2k-steps {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin: 0 -16px;
+      padding: 8px 16px 16px;
+      align-self: stretch;
+      touch-action: pan-x;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    .y2k-steps::-webkit-scrollbar { display: none; }
+    .y2k-step {
+      flex-shrink: 0;
+      width: calc(100vw - 80px);
+      max-width: 313px;
+      min-height: 220px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      padding: 22px;
+      border-radius: 32px;
+      corner-shape: squircle;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow:
+        0 1px 2px hsl(var(--shadow-color) / 0.05),
+        0 6px 14px hsl(var(--shadow-color) / 0.06);
+    }
+    /* Y2K neon palette — hot pink, cyan, lime, yellow */
+    .y2k-step.c-peach    { background: #FF3D9A; color: #0A0908; }
+    .y2k-step.c-lavender { background: #00E1FF; color: #0A0908; }
+    .y2k-step.c-mint     { background: #B2FF3A; color: #0A0908; }
+    .y2k-step.c-butter   { background: #FFD400; color: #0A0908; }
+    .y2k-step-num {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: rgba(26,24,22,0.5);
+    }
+    .y2k-step h3 {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin: 0;
+      margin-top: auto;
+    }
+    .y2k-step p {
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: rgba(26,24,22,0.72);
+      margin: 0;
+    }
+    .ribbon .yr .thumb.empty {
+      background: rgba(255,255,255,0.10);
+      box-shadow: none;
+    }
+    .ribbon .yr .thumb.empty::after {
+      content: "";
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+    }
+    .ribbon .yr .y {
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: rgba(255,255,255,0.55);
+      font-weight: 400;
+      margin-top: 4px;
+    }
+    .ribbon .yr.active .y { color: white; font-weight: 500; }
+    .ribbon .yr.active > .thumb:last-of-type { transform: scale(1.04); }
+
+    /* iOS-style milestone column entrance — snappy spring per year, cascading L→R */
+    .ribbon .yr.reveal {
+      opacity: 0;
+      transform: translateY(12px) scale(0.92);
+      filter: blur(6px);
+      transition:
+        opacity .55s var(--spring-soft),
+        transform .55s var(--spring),
+        filter .55s var(--spring-soft);
+    }
+    .ribbon .yr.reveal.in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+    /* on light cards, invert ribbon meta colors */
+    .phone[data-card="hero"] .ribbon .yr .y,
+    .phone[data-card="stack"] .ribbon .yr .y,
+    .phone[data-card="vibes"] .ribbon .yr .y { color: rgba(26,24,22,0.5); }
+    .phone[data-card="hero"] .ribbon .yr.active .y,
+    .phone[data-card="stack"] .ribbon .yr.active .y,
+    .phone[data-card="vibes"] .ribbon .yr.active .y { color: var(--ink); }
+
+    /* ---------- PER-CARD COLOR ASSIGNMENTS ---------- */
+    .card-hero  { background: var(--c-hero);  color: var(--c-hero-ink);  --card-bg: var(--c-hero); }
+    .card-now   { background: var(--c-now);   color: var(--c-now-ink);   --card-bg: var(--c-now); }
+    .card-build { background: var(--c-build); color: var(--c-build-ink); --card-bg: var(--c-build); }
+    .card-stack { background: var(--c-stack); color: var(--c-stack-ink); --card-bg: var(--c-stack); }
+    .card-vibes { background: var(--c-vibes); color: var(--c-vibes-ink); --card-bg: var(--c-vibes); }
+    .card-slide { background: var(--c-slide); color: var(--c-slide-ink); --card-bg: var(--c-slide); }
+
+    /* per-card meganame ink */
+    .card-now   .meganame  { color: var(--c-now-ink); }
+    .card-build .meganame  { color: var(--c-build-ink); }
+    .card-stack .meganame  { color: var(--c-stack-ink); }
+    .card-vibes .meganame  { color: var(--c-vibes-ink); }
+    .card-slide .meganame  { color: var(--c-slide-ink); }
+
+    /* per-card subtitle */
+    .card-now   .subtitle  { color: var(--c-now-ink); }
+    .card-build .subtitle  { color: var(--c-build-ink); }
+    .card-stack .subtitle  { color: var(--c-stack-ink); }
+    .card-vibes .subtitle  { color: var(--c-vibes-ink); }
+    .card-slide .subtitle  { color: var(--c-slide-ink); }
+    .card-hero .subtitle .quiet { color: rgba(26,24,22,0.5); }
+    .card-stack .subtitle .quiet { color: rgba(26,24,22,0.5); }
+    .card-vibes .subtitle .quiet { color: rgba(26,24,22,0.5); }
+
+    /* per-card crumb / albums-label / crowd / back */
+    .card-stack .crumb,
+    .card-vibes .crumb { color: rgba(26,24,22,0.5); }
+    .card-hero .crumb { color: rgba(26,24,22,0.78); }
+    .card-stack .back,
+    .card-vibes .back { color: rgba(26,24,22,0.7); }
+    .card-stack .back:hover,
+    .card-vibes .back:hover { background: rgba(26,24,22,0.06); }
+    .card-hero .crowd,
+    .card-stack .crowd,
+    .card-vibes .crowd { color: rgba(26,24,22,0.7); }
+    .card-hero .crowd .ppl strong,
+    .card-stack .crowd .ppl strong,
+    .card-vibes .crowd .ppl strong { color: var(--ink); }
+    .card-stack .albums-label,
+    .card-vibes .albums-label { color: rgba(26,24,22,0.5); }
+    .card-hero .albums-label { color: rgba(26,24,22,0.78); }
+
+    /* per-card tiles — use card-specific tokens */
+    .card-now   .tile-listen { background: var(--c-now-soft);  color: var(--c-now-ink); }
+    .card-now   .tile-add    { background: var(--c-now-tile);  color: var(--c-now-tile-ink); }
+    .card-build .tile-listen { background: var(--c-build-soft); color: var(--c-build-ink); }
+    .card-build .tile-add    { background: var(--c-build-tile); color: var(--c-build-tile-ink); }
+    .card-stack .tile-listen { background: var(--c-stack-tile); color: var(--c-stack-tile-ink); }
+    .card-stack .tile-add    { background: var(--c-stack-soft); color: var(--c-stack-ink); }
+    .card-vibes .tile-listen { background: var(--c-vibes-soft); color: var(--c-vibes-ink); }
+    .card-vibes .tile-add    { background: var(--c-vibes-tile); color: var(--c-vibes-tile-ink); }
+    .card-slide .tile-listen { background: var(--c-slide-soft); color: var(--c-slide-ink); }
+    .card-slide .tile-add    { background: var(--c-slide-tile); color: var(--c-slide-tile-ink); }
+
+    .card-stack .tile-icon { background: rgba(255,255,255,0.18); }
+    .card-stack .tile-add  .tile-icon { background: rgba(26,24,22,0.06); }
+    .card-vibes .tile-icon { background: rgba(255,255,255,0.18); }
+    .card-vibes .tile-add  .tile-icon { background: rgba(0,0,0,0.18); }
+
+    /* ---------- ENTRANCE ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(12px);
+      transition:
+        opacity 1.0s var(--spring-soft),
+        transform 1.0s var(--spring),
+        filter 1.0s var(--spring-soft);
+      will-change: opacity, transform, filter;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .15s !important; animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+    }
+
+    button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+      border-radius: var(--r-md);
+      corner-shape: squircle;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="phone" id="phone" data-card="hero" role="application" aria-label="LinkedIn profile prototype">
+
+      <!-- Status bar -->
+      <div class="status-bar" aria-hidden="true">
+        <span>9:41</span>
+        <span class="right">
+          <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.6"/><rect x="5" y="5" width="3" height="7" rx="0.6"/><rect x="10" y="2" width="3" height="10" rx="0.6"/><rect x="15" y="0" width="3" height="12" rx="0.6"/></svg>
+          <svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 12c.7 0 1.3-.6 1.3-1.3S8.7 9.4 8 9.4s-1.3.6-1.3 1.3S7.3 12 8 12zM2.7 6c1.5-1.5 3.4-2.3 5.3-2.3s3.8.8 5.3 2.3l1.5-1.5C12.9 2.6 10.5 1.6 8 1.6S3.1 2.6.4 4.5L2.7 6zm2.6 2.6c.7-.7 1.7-1.1 2.7-1.1s2 .4 2.7 1.1l1.5-1.5C10.9 5.9 9.5 5.4 8 5.4s-2.9.5-4.2 1.7l1.5 1.5z"/></svg>
+          <svg viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" stroke="currentColor" opacity="0.55"/><rect x="2" y="2" width="19" height="8" rx="1.5" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="0.5" fill="currentColor" opacity="0.55"/></svg>
+        </span>
+      </div>
+
+      <!-- SVG defs for the liquid-glass filter (Chromium uses url() in
+           backdrop-filter; Safari falls back to plain blur gracefully). -->
+      <svg width="0" height="0" aria-hidden="true" focusable="false"
+           style="position:absolute;width:0;height:0;pointer-events:none;">
+        <defs>
+          <filter id="liquid-glass" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.011 0.018" numOctaves="2" seed="11" result="noise"/>
+            <feGaussianBlur in="noise" stdDeviation="1" result="softNoise"/>
+            <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+      </svg>
+
+      <!-- Floating back button (top-left, like a normal iOS app) -->
+      <button class="back-fab" aria-label="Back">
+        <span class="ic" data-icon="chevron-left"></span>
+      </button>
+
+      <!-- Section dropdown — top center. Replaces Maya avatar on slides 2+.
+           Lets the user jump between sections; label slot-rolls on card change. -->
+      <button class="section-dropdown" id="sectionDropdown" aria-label="Jump to section">
+        <span class="dd-clip" id="ddClip">
+          <span class="dd-label dd-active">Off platform</span>
+        </span>
+        <svg class="dd-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6l4 4 4-4"/>
+        </svg>
+      </button>
+
+      <!-- Ellipsis (more options) FAB — top-right, mirror of back-fab. Visible on y2k card. -->
+      <button class="ellipsis-fab" aria-label="More options">
+        <span class="ic" data-icon="ellipsis-horizontal"></span>
+      </button>
+
+      <!-- Bottom CTA bar — visible whenever user is on slide 2 (y2k). -->
+      <div class="y2k-cta-bar">
+        <div class="y2k-cta-ask" role="button" tabindex="0" aria-label="Ask about this">
+          <svg class="audio-wave" viewBox="0 0 26 38.05" aria-hidden="true">
+            <path d="M0.91,15L0.78,15A1,1,0,0,0,0,16v6a1,1,0,1,0,2,0s0,0,0,0V16a1,1,0,0,0-1-1H0.91Z"/>
+            <path d="M6.91,9L6.78,9A1,1,0,0,0,6,10V28a1,1,0,1,0,2,0s0,0,0,0V10A1,1,0,0,0,7,9H6.91Z"/>
+            <path d="M12.91,0L12.78,0A1,1,0,0,0,12,1V37a1,1,0,1,0,2,0s0,0,0,0V1a1,1,0,0,0-1-1H12.91Z"/>
+            <path d="M18.91,10l-0.12,0A1,1,0,0,0,18,11V27a1,1,0,1,0,2,0s0,0,0,0V11a1,1,0,0,0-1-1H18.91Z"/>
+            <path d="M24.91,15l-0.12,0A1,1,0,0,0,24,16v6a1,1,0,0,0,2,0s0,0,0,0V16a1,1,0,0,0-1-1H24.91Z"/>
+          </svg>
+          <span>ask about this...</span>
+        </div>
+        <button class="y2k-cta-connect" aria-label="Connect with Maya">
+          <span class="ic" data-icon="user-plus"></span>
+        </button>
+      </div>
+
+      <!-- Single voice video — lives at phone-level so it survives scroll-out
+           of the hero card and morphs from hero squircle to mini circle.
+           Same element = preserves user-gesture authorization for audio.
+           Wrapper holds the <video> + an SVG progress ring overlay. -->
+      <div class="voice-video" id="heroVideo" aria-label="Maya's voice intro">
+        <video id="heroVideoEl" playsinline preload="auto">
+          <source src="assets/maya-voice.mp4" type="video/mp4"/>
+        </video>
+        <svg class="voice-progress" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="voice-progress-track" cx="50" cy="50" r="49.25" fill="none" pathLength="100" vector-effect="non-scaling-stroke"/>
+          <circle class="voice-progress-fill"  cx="50" cy="50" r="49.25" fill="none" pathLength="100" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <!-- Safe-area probe — measures env(safe-area-inset-bottom) for JS positioning. -->
+      <div id="safeAreaProbe" aria-hidden="true" style="position:absolute;bottom:0;left:0;width:1px;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden;"></div>
+
+      <!-- Snap-scroll surface -->
+      <main class="screen" id="screen">
+
+        <!-- HERO -->
+        <section class="card-screen card-hero" data-card="hero">
+          <span class="crumb reveal" data-delay="0">Profile</span>
+          <h1 class="meganame reveal" data-delay="0">
+            <span class="row">Maya</span>
+            <span class="row">Solano</span>
+          </h1>
+          <div class="crowd reveal" data-delay="60" aria-label="612 mutual connections">
+            <span class="stack" aria-hidden="true">
+              <span class="m" data-img="m1"></span>
+              <span class="m" data-img="m2"></span>
+              <span class="m" data-img="m3"></span>
+            </span>
+            <span class="ppl"><strong>+612</strong> people</span>
+          </div>
+          <div class="hero-photo sq reveal" data-delay="120" id="heroPhoto" role="button" tabindex="0" aria-label="Play Maya's voice intro">
+            <img alt="Maya Solano" data-img="hero"/>
+            <div class="duotone"></div>
+          </div>
+          <div class="hero-tile-stack">
+            <button class="tile-listen sq reveal" data-delay="160" aria-label="Connect with Maya">
+              <div class="tile-icon"><span class="ic" data-icon="user-plus"></span></div>
+              <div class="tile-label">Connect</div>
+            </button>
+            <button class="tile-add sq reveal" data-delay="200" aria-label="Ask about Maya, voice mode">
+              <div class="tile-icon">
+                <svg class="audio-wave" viewBox="0 0 26 38.05" aria-hidden="true">
+                  <path d="M0.91,15L0.78,15A1,1,0,0,0,0,16v6a1,1,0,1,0,2,0s0,0,0,0V16a1,1,0,0,0-1-1H0.91Z"/>
+                  <path d="M6.91,9L6.78,9A1,1,0,0,0,6,10V28a1,1,0,1,0,2,0s0,0,0,0V10A1,1,0,0,0,7,9H6.91Z"/>
+                  <path d="M12.91,0L12.78,0A1,1,0,0,0,12,1V37a1,1,0,1,0,2,0s0,0,0,0V1a1,1,0,0,0-1-1H12.91Z"/>
+                  <path d="M18.91,10l-0.12,0A1,1,0,0,0,18,11V27a1,1,0,1,0,2,0s0,0,0,0V11a1,1,0,0,0-1-1H18.91Z"/>
+                  <path d="M24.91,15l-0.12,0A1,1,0,0,0,24,16v6a1,1,0,0,0,2,0s0,0,0,0V16a1,1,0,0,0-1-1H24.91Z"/>
+                </svg>
+              </div>
+              <div class="tile-label">Ask about<br/>me</div>
+            </button>
+          </div>
+          <span class="albums-label reveal" data-delay="240">Experience</span>
+          <p class="subtitle reveal" data-delay="280">
+            Whisper Studio As A Brand Designer Working <span class="quiet">At The Intersection Of Culture And Product.</span>
+          </p>
+          <div class="ribbon" aria-label="Career milestones">
+            <div class="ribbon-years">
+              <!-- Order + stacks match Figma GenZ Profile — Prototype Capture 7:1435 (L→R: 2026 … Joined). -->
+              <div class="yr reveal active" data-delay="280">
+                <div class="thumb thumb-logo mono-whisper" data-letter="W°"><img class="brand-mark" data-brand="whisperstudio" alt=""/></div>
+                <div class="thumb"><img data-img="proj1" alt=""/></div>
+                <div class="thumb thumb-logo mono-risd" data-letter="R"><img class="brand-mark" data-brand="risd" alt=""/></div>
+                <div class="y">2026</div>
+              </div>
+              <div class="yr reveal" data-delay="320">
+                <div class="thumb thumb-logo mono-spotify bleed-when-brand" data-letter="♫"><img class="brand-mark" data-brand="spotify" alt=""/></div>
+                <div class="thumb"><img data-img="r2025" alt=""/></div>
+                <div class="y">2025</div>
+              </div>
+              <div class="yr reveal" data-delay="360">
+                <div class="thumb thumb-logo mono-pentagram bleed-when-brand" data-letter="P"><img class="brand-mark" data-brand="pentagram" alt=""/></div>
+                <div class="thumb"><img data-img="r2023" alt=""/></div>
+                <div class="y">2024</div>
+              </div>
+              <div class="yr reveal" data-delay="400">
+                <div class="thumb thumb-logo mono-pentagram bleed-when-brand" data-letter="P"><img class="brand-mark" data-brand="pentagram" alt=""/></div>
+                <div class="thumb"><img data-img="r2022" alt=""/></div>
+                <div class="thumb thumb-logo mono-github" data-letter="" aria-label="GitHub"><img class="brand-mark" data-brand="github" alt=""/></div>
+                <div class="y">2023</div>
+              </div>
+              <div class="yr reveal" data-delay="440">
+                <div class="thumb thumb-logo mono-risd" data-letter="R"><img class="brand-mark" data-brand="risd" alt=""/></div>
+                <div class="thumb"><img data-img="r2021" alt=""/></div>
+                <div class="y">2022</div>
+              </div>
+              <div class="yr reveal" data-delay="480">
+                <div class="thumb thumb-logo mono-linkedin" aria-label="Joined LinkedIn">
+                  <svg class="li-glyph" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                  </svg>
+                </div>
+                <div class="y">Joined</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOW BUILDING — Y2K GENERATOR -->
+        <section class="card-screen card-y2k" data-card="y2k">
+
+          <!-- Sticky stage: circle + overlaid content all live here. As user
+               scrolls through the 180vh scene, the circle scales up first,
+               then title+steps fade in OVER the expanded circle. -->
+          <div class="y2k-zoom-scene" id="y2kZoomScene">
+            <div class="y2k-zoom-sticky">
+              <div class="y2k-bg-marquee" aria-hidden="true">
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+                <div class="bgm-row">PROJECTS PROJECTS PROJECTS PROJECTS</div>
+              </div>
+              <div class="y2k-circle" id="y2kCircle">
+                <div class="y2k-circle-inner">
+                  <svg class="y2k-curved" viewBox="0 0 396 396" aria-hidden="true">
+                    <defs>
+                      <path id="y2k-arc" fill="none" d="M 198,198 m 0,-180 a 180,180 0 1,1 0,360 a 180,180 0 1,1 0,-360"/>
+                    </defs>
+                    <text>
+                      <textPath href="#y2k-arc" startOffset="0%" textLength="1131" lengthAdjust="spacing">
+                        NOW BUILDING · NOW BUILDING · NOW BUILDING · NOW BUILDING · NOW BUILDING ·
+                      </textPath>
+                    </text>
+                  </svg>
+                  <video class="y2k-loop" autoplay loop muted playsinline poster="assets/y2k-poster.jpg">
+                    <source src="assets/y2k-loop.mp4" type="video/mp4"/>
+                  </video>
+                </div>
+              </div>
+
+              <div class="y2k-content" id="y2kContent">
+                <div class="y2k-title-block">
+                  <span class="kn">Y2K</span>
+                  <span class="kn">Generator</span>
+                  <span class="y2k-sub">Personal Project · public beta</span>
+                </div>
+
+                <div class="y2k-step-stage">
+                  <div class="y2k-step-track" id="y2kStepTrack">
+                    <div class="y2k-step-row">
+                      <span class="y2k-step-num">01
+THE BRIEF</span>
+                      <div class="y2k-step-text">
+                        <p class="y2k-step-primary">What if your slides looked like a 2002 yearbook?</p>
+                        <p class="y2k-step-secondary">Helvetica is dead. Long live WordArt and gradient text shadows.</p>
+                      </div>
+                    </div>
+                    <div class="y2k-step-row">
+                      <span class="y2k-step-num">02
+THE BUILD</span>
+                      <div class="y2k-step-text">
+                        <p class="y2k-step-primary">Image-to-glyph generator + 14 templates.</p>
+                        <p class="y2k-step-secondary">Drop a phrase, get a chunky bevel-and-emboss header that ships in two clicks.</p>
+                      </div>
+                    </div>
+                    <div class="y2k-step-row">
+                      <span class="y2k-step-num">03
+THE RESULT</span>
+                      <div class="y2k-step-text">
+                        <p class="y2k-step-primary">Geocities-coded slides in under 30 seconds.</p>
+                        <p class="y2k-step-secondary">Designers love it. Their bosses are confused. Both reactions are correct.</p>
+                      </div>
+                    </div>
+                    <div class="y2k-step-row">
+                      <span class="y2k-step-num">04
+THE LAUNCH</span>
+                      <div class="y2k-step-text">
+                        <p class="y2k-step-primary">Public beta opens Friday.</p>
+                        <p class="y2k-step-secondary">4.2k on the list already. Bring your worst-formatted deck — we'll style it.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HUMAN SUIT — Slide 3: connected accounts as conversational bento -->
+        <section class="card-screen card-suit" data-card="suit">
+          <h1 class="meganame reveal" data-delay="0">
+            <span class="row">This week</span>
+          </h1>
+
+          <div class="suit-bento reveal" data-delay="160">
+
+            <!-- ARE.NA — wide hero, main image + peeking thumbnails -->
+            <article class="suit-tile tile-image span-2 tile-arena">
+              <div class="ar-row">
+                <div class="ar-main">
+                  <img src="assets/suit/arena-hero.png" alt=""/>
+                  <div class="tile-foot">
+                    <div class="suit-app-icon" aria-label="Are.na">
+                      <img src="assets/suit/arena-logo.png" alt=""/>
+                    </div>
+                    <span class="tile-pill">Recently saved</span>
+                  </div>
+                </div>
+                <div class="ar-thumb">
+                  <img src="assets/suit/arena-thumb.png" alt=""/>
+                </div>
+                <div class="ar-sliver">
+                  <img src="assets/suit/arena-sliver.png" alt=""/>
+                </div>
+              </div>
+            </article>
+
+            <!-- TIKTOK — square, photo bleeds + bottom row -->
+            <article class="suit-tile tile-image tile-tiktok">
+              <div class="tile-photo">
+                <img src="assets/suit/tiktok-post.png" alt=""/>
+                <div class="tile-foot">
+                  <div class="suit-app-icon" aria-label="TikTok">
+                    <img src="assets/suit/tiktok-logo.png" alt=""/>
+                  </div>
+                  <span class="tile-pill">2h ago</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- SPOTIFY — Espresso album art overflow + on-repeat pill -->
+            <article class="suit-tile tile-image tile-spotify">
+              <div class="sp-stage">
+                <div class="sp-text">
+                  <p class="sp-track">Espresso</p>
+                  <p class="sp-artist">Sabrina Carpenter</p>
+                </div>
+                <div class="sp-album">
+                  <div class="sp-label">
+                    <img src="assets/suit/spotify-art.png" alt=""/>
+                  </div>
+                </div>
+                <div class="tile-foot">
+                  <div class="suit-app-icon" aria-label="Spotify">
+                    <img src="assets/suit/spotify-logo.png" alt=""/>
+                  </div>
+                  <span class="tile-pill dark-on-light">On repeat</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- GITHUB — wide, contribution graph + caption -->
+            <article class="suit-tile span-2 tile-github">
+              <div class="gh-head">
+                <div class="suit-app-icon" aria-label="GitHub">
+                  <img src="assets/suit/github-logo.png" alt=""/>
+                </div>
+                <span class="tile-pill dark-on-light">This week</span>
+              </div>
+              <div class="gh-graph" id="ghGraph"></div>
+              <p class="gh-caption">12 commits / across 3 repos</p>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- NOW -->
+        <section class="card-screen card-now" data-card="now" hidden>
+          <span class="crumb reveal" data-delay="0">Currently</span>
+          <h1 class="meganame reveal" data-delay="0">
+            <span class="row">Right</span>
+            <span class="row">Now</span>
+          </h1>
+<div class="crowd reveal" data-delay="60">
+            <span class="stack" aria-hidden="true">
+              <span class="m" data-img="m4"></span>
+              <span class="m" data-img="m5"></span>
+              <span class="m" data-img="m6"></span>
+            </span>
+            <span class="ppl"><strong>+128</strong> doing too</span>
+          </div>
+          <div class="hero-photo sq reveal" data-delay="120">
+            <img alt="Now playing artwork" data-img="album"/>
+            <div class="duotone"></div>
+          </div>
+          <button class="tile-listen sq reveal" data-delay="160">
+            <div class="tile-icon"><span class="ic" data-icon="play"></span></div>
+            <div class="tile-label">Now<br/>Playing</div>
+          </button>
+          <button class="tile-add sq reveal" data-delay="200">
+            <div class="tile-icon"><span class="ic" data-icon="bookmark"></span></div>
+            <div class="tile-label">Save<br/>For Later</div>
+          </button>
+          <span class="albums-label reveal" data-delay="240">Listening</span>
+          <p class="subtitle reveal" data-delay="280">
+            Espresso By Sabrina Carpenter <span class="quiet">— On Loop While Building A Brand For Tide & Tow Coffee.</span>
+          </p>
+          <div class="ribbon" aria-label="Recent activity">
+            <div class="yr reveal" data-delay="280"><div class="thumb"><img data-img="album1" alt=""/></div><div class="y">Mon</div></div>
+            <div class="yr reveal" data-delay="320"><div class="thumb"><img data-img="album2" alt=""/></div><div class="y">Tue</div></div>
+            <div class="yr reveal" data-delay="360"><div class="thumb"><img data-img="album3" alt=""/></div><div class="y">Wed</div></div>
+            <div class="yr reveal" data-delay="400"><div class="thumb empty"></div><div class="y">Thu</div></div>
+            <div class="yr reveal" data-delay="440"><div class="thumb"><img data-img="album4" alt=""/></div><div class="y">Fri</div></div>
+            <div class="yr reveal" data-delay="480"><div class="thumb"><img data-img="album5" alt=""/></div><div class="y">Sat</div></div>
+            <div class="yr reveal active" data-delay="520"><div class="thumb"><img data-img="album" alt=""/></div><div class="y">Sun</div></div>
+          </div>
+        </section>
+
+        <!-- BUILD -->
+        <section class="card-screen card-build" data-card="build" hidden>
+          <span class="crumb reveal" data-delay="0">Projects</span>
+          <h1 class="meganame reveal" data-delay="0">
+            <span class="row">Now</span>
+            <span class="row">Building</span>
+          </h1>
+<div class="crowd reveal" data-delay="60">
+            <span class="stack" aria-hidden="true">
+              <span class="m" data-img="m7"></span>
+              <span class="m" data-img="m8"></span>
+              <span class="m" data-img="m9"></span>
+            </span>
+            <span class="ppl"><strong>12</strong> projects · 4 live</span>
+          </div>
+          <div class="hero-photo sq reveal" data-delay="120">
+            <img alt="Tide & Tow Coffee project" data-img="proj1"/>
+            <div class="duotone"></div>
+          </div>
+          <button class="tile-listen sq reveal" data-delay="160">
+            <div class="tile-icon"><span class="ic" data-icon="play"></span></div>
+            <div class="tile-label">View<br/>Case Study</div>
+          </button>
+          <button class="tile-add sq reveal" data-delay="200">
+            <div class="tile-icon"><span class="ic" data-icon="plus"></span></div>
+            <div class="tile-label">Follow<br/>Project</div>
+          </button>
+          <span class="albums-label reveal" data-delay="240">Pinned</span>
+          <p class="subtitle reveal" data-delay="280">
+            Tide & Tow Coffee Co-op <span class="quiet">— Brand Identity, Packaging, And Web. Sprint Week 7 Of 12.</span>
+          </p>
+          <div class="ribbon" aria-label="Project timeline">
+            <div class="yr reveal" data-delay="280"><div class="thumb"><img data-img="p1" alt=""/></div><div class="y">'21</div></div>
+            <div class="yr reveal" data-delay="320"><div class="thumb"><img data-img="p2" alt=""/></div><div class="y">'22</div></div>
+            <div class="yr reveal" data-delay="360"><div class="thumb"><img data-img="p3" alt=""/></div><div class="y">'23</div></div>
+            <div class="yr reveal" data-delay="400"><div class="thumb"><img data-img="p4" alt=""/></div><div class="y">'24</div></div>
+            <div class="yr reveal" data-delay="440"><div class="thumb"><img data-img="p5" alt=""/></div><div class="y">'25</div></div>
+            <div class="yr reveal active" data-delay="480"><div class="thumb"><img data-img="proj1" alt=""/></div><div class="y">'26</div></div>
+          </div>
+        </section>
+
+        <!-- STACK -->
+        <section class="card-screen card-stack" data-card="stack" hidden>
+          <span class="crumb reveal" data-delay="0">Toolbox</span>
+          <h1 class="meganame reveal" data-delay="0">
+            <span class="row">The</span>
+            <span class="row">Stack</span>
+          </h1>
+<div class="crowd reveal" data-delay="60">
+            <span class="stack" aria-hidden="true">
+              <span class="m" data-img="m1"></span>
+              <span class="m" data-img="m2"></span>
+              <span class="m" data-img="m3"></span>
+            </span>
+            <span class="ppl"><strong>10</strong> tools weekly</span>
+          </div>
+          <div class="hero-photo sq reveal" data-delay="120">
+            <img alt="Workspace stack" data-img="stack1"/>
+            <div class="duotone"></div>
+          </div>
+          <button class="tile-listen sq reveal" data-delay="160">
+            <div class="tile-icon"><span class="ic" data-icon="play"></span></div>
+            <div class="tile-label">Open<br/>In Figma</div>
+          </button>
+          <button class="tile-add sq reveal" data-delay="200">
+            <div class="tile-icon"><span class="ic" data-icon="plus"></span></div>
+            <div class="tile-label">Add<br/>To Bench</div>
+          </button>
+          <span class="albums-label reveal" data-delay="240">Companies</span>
+          <p class="subtitle reveal" data-delay="280">
+            Whisper Studio, Spotify Design, And Pentagram <span class="quiet">— Four Years Of Brand Work, From Editorial To Identity.</span>
+          </p>
+          <div class="ribbon" aria-label="Companies">
+            <div class="yr reveal" data-delay="280"><div class="thumb thumb-logo mono-risd" data-letter="R"><img class="brand-mark" data-brand="risd" alt=""/></div><div class="y">RISD</div></div>
+            <div class="yr reveal" data-delay="320"><div class="thumb thumb-logo mono-pentagram bleed-when-brand" data-letter="P"><img class="brand-mark" data-brand="pentagram" alt=""/></div><div class="y">Pentagram</div></div>
+            <div class="yr reveal" data-delay="360"><div class="thumb thumb-logo mono-spotify bleed-when-brand" data-letter="♫"><img class="brand-mark" data-brand="spotify" alt=""/></div><div class="y">Spotify</div></div>
+            <div class="yr reveal active" data-delay="400"><div class="thumb thumb-logo mono-whisper" data-letter="W°"><img class="brand-mark" data-brand="whisperstudio" alt=""/></div><div class="y">Whisper</div></div>
+          </div>
+        </section>
+
+        <!-- VIBES -->
+        <section class="card-screen card-vibes" data-card="vibes" hidden>
+          <span class="crumb reveal" data-delay="0">Taste</span>
+          <h1 class="meganame reveal" data-delay="0">
+            <span class="row">My</span>
+            <span class="row">Vibes</span>
+          </h1>
+<div class="crowd reveal" data-delay="60">
+            <span class="stack" aria-hidden="true">
+              <span class="m" data-img="m4"></span>
+              <span class="m" data-img="m5"></span>
+              <span class="m" data-img="m6"></span>
+            </span>
+            <span class="ppl"><strong>last</strong> 7 days</span>
+          </div>
+          <div class="hero-photo sq reveal" data-delay="120">
+            <img alt="Mood capture" data-img="mood"/>
+            <div class="duotone"></div>
+          </div>
+          <button class="tile-listen sq reveal" data-delay="160">
+            <div class="tile-icon"><span class="ic" data-icon="play"></span></div>
+            <div class="tile-label">Spotify<br/>Wrapped</div>
+          </button>
+          <button class="tile-add sq reveal" data-delay="200">
+            <div class="tile-icon"><span class="ic" data-icon="plus"></span></div>
+            <div class="tile-label">Letterboxd<br/>Recents</div>
+          </button>
+          <span class="albums-label reveal" data-delay="240">Reading</span>
+          <p class="subtitle reveal" data-delay="280">
+            The Creative Act By Rick Rubin <span class="quiet">— Page 128 Of 432. Underlined Twice. Recommended To Five Friends.</span>
+          </p>
+          <div class="ribbon" aria-label="Top picks">
+            <div class="yr reveal" data-delay="280"><div class="thumb"><img data-img="vibe1" alt=""/></div><div class="y">★★★★½</div></div>
+            <div class="yr reveal" data-delay="320"><div class="thumb"><img data-img="vibe2" alt=""/></div><div class="y">★★★★</div></div>
+            <div class="yr reveal" data-delay="360"><div class="thumb"><img data-img="vibe3" alt=""/></div><div class="y">★★★★</div></div>
+            <div class="yr reveal" data-delay="400"><div class="thumb"><img data-img="vibe4" alt=""/></div><div class="y">★★★½</div></div>
+            <div class="yr reveal active" data-delay="440"><div class="thumb"><img data-img="vibe5" alt=""/></div><div class="y">★★★★★</div></div>
+          </div>
+        </section>
+
+        <!-- SLIDE -->
+        <section class="card-screen card-slide" data-card="slide" hidden>
+          <span class="crumb reveal" data-delay="0">Open To</span>
+          <h1 class="meganame reveal" data-delay="0">
+            <span class="row">Slide</span>
+            <span class="row">In</span>
+          </h1>
+<div class="crowd reveal" data-delay="60">
+            <span class="stack" aria-hidden="true">
+              <span class="m" data-img="m7"></span>
+              <span class="m" data-img="m8"></span>
+              <span class="m" data-img="m9"></span>
+            </span>
+            <span class="ppl"><strong>98%</strong> reply rate</span>
+          </div>
+          <div class="hero-photo sq reveal" data-delay="120">
+            <img alt="Coffee shop in Williamsburg" data-img="coffee"/>
+            <div class="duotone"></div>
+          </div>
+          <button class="tile-listen sq reveal" data-delay="160">
+            <div class="tile-icon"><span class="ic" data-icon="paper-airplane"></span></div>
+            <div class="tile-label">Message<br/>Maya</div>
+          </button>
+          <button class="tile-add sq reveal" data-delay="200">
+            <div class="tile-icon"><span class="ic" data-icon="bookmark"></span></div>
+            <div class="tile-label">Save<br/>Profile</div>
+          </button>
+          <span class="albums-label reveal" data-delay="240">Booking</span>
+          <p class="subtitle reveal" data-delay="280">
+            Brand Projects And Editorial Collabs <span class="quiet">— Or Coffee At Sey Coffee, Williamsburg. Spring '26 Open Slots.</span>
+          </p>
+          <div class="ribbon" aria-label="Stats">
+            <div class="yr reveal" data-delay="280"><div class="thumb"><img data-img="m1" alt=""/></div><div class="y">612</div></div>
+            <div class="yr reveal" data-delay="320"><div class="thumb"><img data-img="m2" alt=""/></div><div class="y">1.2k</div></div>
+            <div class="yr reveal" data-delay="360"><div class="thumb"><img data-img="m3" alt=""/></div><div class="y">47</div></div>
+            <div class="yr reveal" data-delay="400"><div class="thumb"><img data-img="m4" alt=""/></div><div class="y">98%</div></div>
+            <div class="yr reveal" data-delay="440"><div class="thumb empty"></div><div class="y">soon</div></div>
+            <div class="yr reveal active" data-delay="480"><div class="thumb"><img data-img="m5" alt=""/></div><div class="y">DM</div></div>
+          </div>
+        </section>
+
+      </main><!-- /.screen -->
+
+    </div><!-- /.phone -->
+  </div><!-- /.stage -->
+
+  <script>
+    /* ---------- IMAGES ---------- */
+    /* Real Unsplash photos (specific IDs) + Clearbit logos for companies.
+       Each <img data-img="key"> resolves through this map. */
+
+    /* Unsplash with verified photo IDs (used widely in Unsplash showcases). */
+    const U = (id, w = 600) =>
+      `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+    /* Picsum — always 200 OK, seed-based so same image every time. Used for
+       scene/project tiles where any cohesive imagery works. */
+    const P = (seed, w = 200) =>
+      `https://picsum.photos/seed/${encodeURIComponent(seed)}/${w}/${w}`;
+
+    const IMG = {
+      /* ---- HERO portrait ---- */
+      hero: "assets/maya-hero.png",
+
+      /* ---- mutual avatars — verified Unsplash portrait IDs ---- */
+      m1: U("1500648767791-00dcc994a43e", 120),
+      m2: U("1438761681033-6461ffad8d80", 120),
+      m3: U("1531427186611-ecfd6d936c79", 120),
+      m4: U("1488161628813-67e67e9c2cf3", 120),
+      m5: U("1494790108377-be9c29b29330", 120),
+      m6: U("1503185912284-5271ff81b9a8", 120),
+      m7: U("1506794778202-cad84cf45f1d", 120),
+      m8: U("1573496359142-b8d87734a5a2", 120),
+      m9: U("1521119989659-a83eee488004", 120),
+
+      /* ---- NOW ---- */
+      album:  P("now-playing-album", 800),
+      album1: P("now-mon", 200),
+      album2: P("now-tue", 200),
+      album3: P("now-wed", 200),
+      album4: P("now-fri", 200),
+      album5: P("now-sat", 200),
+
+      /* ---- BUILD ---- */
+      proj1: "assets/milestones/2026-tide-tow.png",
+      p1:    P("project-magazine", 200),
+      p2:    P("project-y2k-tool", 200),
+      p3:    P("project-sundays", 200),
+      p4:    P("project-design", 200),
+      p5:    P("project-typing", 200),
+
+      /* ---- STACK ---- */
+      stack1: P("studio-workspace", 800),
+
+      /* ---- VIBES ---- */
+      mood:  P("vibes-mood", 800),
+      vibe1: P("vibe-past-lives", 200),
+      vibe2: P("vibe-challengers", 200),
+      vibe3: P("vibe-janet-planet", 200),
+      vibe4: P("vibe-after-yang", 200),
+      vibe5: P("vibe-evil-does-not", 200),
+
+      /* ---- SLIDE ---- */
+      coffee: P("sey-coffee-williamsburg", 800),
+
+      /* ---- HERO ribbon — career milestone moments (local captures) ---- */
+      r2019:  P("maya-2019-classroom", 200),
+      r2020:  P("maya-2020-sketchbook", 200),
+      r2021:  "assets/milestones/2022-pottery.png",
+      r2022:  "assets/milestones/2023-cleanup.png",
+      r2023:  "assets/milestones/2024-library.png",
+      r2025:  "assets/milestones/2025-meditation.png",
+      r2025b: P("maya-2025-zine", 200),
+      r2026:  P("maya-2026-tide-tow", 200),
+    };
+
+    /* Hydrate: <img data-img="key"> → src; <span data-img="key"> → bg-image. */
+    function hydrate() {
+      document.querySelectorAll("[data-img]").forEach(el => {
+        const key = el.dataset.img;
+        const url = IMG[key];
+        if (!url) return;
+        if (el.tagName === "IMG") {
+          el.src = url;
+          el.referrerPolicy = "no-referrer";
+          el.loading = "lazy";
+          el.decoding = "async";
+          el.addEventListener("error", () => {
+            el.style.opacity = "0";
+          }, { once: true });
+        } else {
+          el.style.backgroundImage = `url("${url}")`;
+        }
+      });
+    }
+    hydrate();
+
+    /* Hero ribbon — wrap each photo .thumb with a stacked back+front pair so
+       the polaroid-stack visual works without duplicating <img> tags in HTML.
+       Back uses a DIFFERENT image so the stack reads as two distinct photos. */
+    document.querySelectorAll(".card-hero .ribbon-years .yr .thumb:not(.thumb-logo):not(.empty)").forEach((thumb, i) => {
+      const front = thumb.querySelector("img");
+      if (!front) return;
+      front.classList.add("front");
+      const back = document.createElement("img");
+      back.classList.add("back");
+      back.setAttribute("aria-hidden", "true");
+      back.referrerPolicy = "no-referrer";
+      back.loading = "lazy";
+      back.decoding = "async";
+
+      // Compute a different image source for the back card.
+      const key = front.dataset.img || "";
+      const frontSrc = front.getAttribute("src") || IMG[key] || "";
+      let backSrc = "";
+      if (IMG[key + "-back"]) {
+        backSrc = IMG[key + "-back"];
+      } else if (frontSrc.includes("picsum.photos/seed/")) {
+        // Append "-back" + index to the seed so Picsum returns a different image.
+        backSrc = frontSrc.replace(
+          /(picsum\.photos\/seed\/[^\/?#]+)/,
+          `$1-back${i}`
+        );
+      } else {
+        // Last resort — use a generic Picsum seed unique per index.
+        backSrc = `https://picsum.photos/seed/maya-back-${i}/200/200`;
+      }
+      back.src = backSrc;
+
+      thumb.insertBefore(back, front);
+    });
+
+    /* Brand logos — local PNGs in the project folder. Progressive enhancement:
+       a successful load adds .has-brand to the parent .thumb-logo, fading the
+       monogram out and the real logo in. Failures stay on the monogram. */
+    const BRANDS = {
+      risd:          "assets/logos/RISD.png",
+      pentagram:     "assets/logos/Pentagram.png",
+      spotify:       "assets/logos/Spotify.png",
+      whisperstudio: "assets/logos/wise_whisper_llc_logo.jpg",
+      github:        "assets/milestones/github.png",
+    };
+    document.querySelectorAll(".brand-mark[data-brand]").forEach(img => {
+      const name = img.dataset.brand;
+      const file = BRANDS[name];
+      if (!file) return;
+      img.referrerPolicy = "no-referrer";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.src = file;
+      img.addEventListener("load", () => {
+        const parent = img.parentElement;
+        if (parent && parent.classList.contains("thumb-logo")) {
+          parent.classList.add("has-brand");
+        }
+      }, { once: true });
+    });
+
+    /* ---------- HEROICONS ---------- */
+    const FALLBACKS = {
+      "chevron-left":    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-7 6 7 6"/></svg>',
+      "play":            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>',
+      "plus":            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>',
+      "bookmark":        '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4a2 2 0 012-2h8a2 2 0 012 2v18l-6-4-6 4V4z"/></svg>',
+      "paper-airplane":  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+      "microphone":      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5a4 4 0 118 0v6a4 4 0 11-8 0V5z"/><path d="M5 11a1 1 0 011 1 6 6 0 0012 0 1 1 0 112 0 8 8 0 01-7 7.94V21a1 1 0 11-2 0v-1.06A8 8 0 014 12a1 1 0 011-1z"/></svg>',
+      "user-plus":       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M3 21a6 6 0 0112 0"/><path d="M19 8v6M16 11h6"/></svg>',
+      "ellipsis-horizontal": '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>',
+    };
+    document.querySelectorAll(".ic[data-icon]").forEach(slot => {
+      const name = slot.dataset.icon;
+      if (FALLBACKS[name]) slot.innerHTML = FALLBACKS[name];
+    });
+
+    function normalizeSvg(svgText) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = svgText.trim();
+      const svg = tmp.querySelector("svg");
+      if (!svg) return svgText;
+      svg.removeAttribute("width");
+      svg.removeAttribute("height");
+      svg.querySelectorAll("[fill]").forEach(el => {
+        const f = el.getAttribute("fill");
+        if (f && f !== "none") el.setAttribute("fill", "currentColor");
+      });
+      svg.querySelectorAll("[stroke]").forEach(el => {
+        const s = el.getAttribute("stroke");
+        if (s && s !== "none") el.setAttribute("stroke", "currentColor");
+      });
+      return svg.outerHTML;
+    }
+
+    const ICONS = Object.keys(FALLBACKS);
+    const BASE  = "https://cdn.jsdelivr.net/npm/heroicons@2/24/solid/";
+    Promise.all(ICONS.map(name =>
+      fetch(BASE + name + ".svg")
+        .then(r => r.ok ? r.text() : null)
+        .then(t => t ? [name, normalizeSvg(t)] : null)
+        .catch(() => null)
+    )).then(results => {
+      const map = Object.fromEntries(results.filter(Boolean));
+      document.querySelectorAll(".ic[data-icon]").forEach(slot => {
+        const name = slot.dataset.icon;
+        if (map[name]) slot.innerHTML = map[name];
+      });
+    });
+
+    /* ---------- Active card sync (drives phone[data-card] + theme-color + body bg)
+       Scroll-based instead of IntersectionObserver because the y2k card is 180vh
+       tall — its max intersection ratio is only ~55%, so threshold-based detection
+       is unreliable. Find whichever card contains the viewport center. */
+    const phone   = document.getElementById("phone");
+    const screen  = document.getElementById("screen");
+    const cards = Array.from(document.querySelectorAll(".card-screen"));
+    const themeMeta = document.getElementById("themeColorMeta");
+
+    const CARD_THEME = {
+      hero:  "#FFFFFF",
+      y2k:   "#0A0908",
+      suit:  "#FFFFFF",
+      now:   "#0E0B19",
+      build: "#C7281A",
+      stack: "#F2EFE5",
+      vibes: "#F0D900",
+      slide: "#0A0908",
+    };
+    const CARD_LABEL = {
+      hero:  "Profile",
+      y2k:   "Now building",
+      suit:  "Off platform",
+      now:   "Currently",
+      build: "Building",
+      stack: "Stack",
+      vibes: "Vibes",
+      slide: "Open to",
+    };
+    const ddClip = document.getElementById("ddClip");
+    function setDropdownLabel(text) {
+      if (!ddClip) return;
+      const current = ddClip.querySelector(".dd-label.dd-active");
+      if (current && current.textContent === text) return;
+      const next = document.createElement("span");
+      next.className = "dd-label dd-entering";
+      next.textContent = text;
+      ddClip.appendChild(next);
+      // force reflow so the entering class takes hold before we activate
+      next.getBoundingClientRect();
+      if (current) {
+        current.classList.remove("dd-active");
+        current.classList.add("dd-leaving");
+        setTimeout(() => current.remove(), 600);
+      }
+      next.classList.remove("dd-entering");
+      next.classList.add("dd-active");
+    }
+
+    let lastCardKey = null;
+    function syncActiveCard() {
+      const scrollTop = screen.scrollTop;
+      const viewportH = screen.clientHeight;
+      const center = scrollTop + viewportH * 0.4; // bias toward top so we switch slightly early
+      let active = cards[0];
+      for (const card of cards) {
+        const top = card.offsetTop;
+        const bottom = top + card.offsetHeight;
+        if (center >= top && center < bottom) { active = card; break; }
+      }
+      const k = active && active.dataset.card;
+      if (k && k !== lastCardKey) {
+        lastCardKey = k;
+        phone.dataset.card = k;
+        if (themeMeta && CARD_THEME[k]) themeMeta.setAttribute("content", CARD_THEME[k]);
+        if (CARD_THEME[k]) document.body.style.background = CARD_THEME[k];
+        if (CARD_LABEL[k]) setDropdownLabel(CARD_LABEL[k]);
+      }
+    }
+    let cardSyncTicking = false;
+    screen.addEventListener("scroll", () => {
+      if (!cardSyncTicking) {
+        requestAnimationFrame(() => { syncActiveCard(); cardSyncTicking = false; });
+        cardSyncTicking = true;
+      }
+    }, { passive: true });
+    syncActiveCard();
+
+    /* ---------- Voice video — single element, hero ↔ mini FLIP ----------
+       The video lives at phone-level so it survives scroll-out of slide 1.
+       Two visual states:
+         - hero: sized + positioned to overlay the .hero-photo container
+         - mini: 54px circle anchored above the connect button on slide 2+
+       Same DOM element = no audio interruption + iOS keeps gesture authority. */
+    (function () {
+      const photo = document.getElementById("heroPhoto");
+      const wrap  = document.getElementById("heroVideo");
+      const video = document.getElementById("heroVideoEl");
+      const progressFill = document.querySelector(".voice-progress-fill");
+      if (!photo || !wrap || !video) return;
+
+      const MINI_SIZE = 54;
+      const MINI_INSET_RIGHT = 13;
+      const MINI_INSET_BOTTOM = 84; // matches old .voice-mini bottom
+
+      let started = false;
+      let isMini = false;
+
+      function getMiniBottomOffset() {
+        // On real mobile, env(safe-area-inset-bottom) adds a notch buffer.
+        // Sniff it via a hidden 1px div anchored to safe-area.
+        const probe = document.getElementById("safeAreaProbe");
+        const safe = probe ? probe.offsetHeight : 0;
+        return MINI_INSET_BOTTOM + safe;
+      }
+
+      function placeAtHero() {
+        // Layout-based traversal (offsetLeft/Top) instead of
+        // getBoundingClientRect — the latter is viewport-relative and on iOS
+        // Safari can fire mid-scroll-snap, leaving the video positioned where
+        // the photo was in transit instead of where it lands when snapped.
+        let x = 0, y = 0;
+        let cur = photo;
+        while (cur && cur !== phone) {
+          x += cur.offsetLeft;
+          y += cur.offsetTop;
+          cur = cur.offsetParent;
+        }
+        wrap.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        wrap.style.width = photo.offsetWidth + "px";
+        wrap.style.height = photo.offsetHeight + "px";
+      }
+      function placeAtMini() {
+        const phoneRect = phone.getBoundingClientRect();
+        const x = phoneRect.width - MINI_SIZE - MINI_INSET_RIGHT;
+        const y = phoneRect.height - MINI_SIZE - getMiniBottomOffset();
+        wrap.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        wrap.style.width = MINI_SIZE + "px";
+        wrap.style.height = MINI_SIZE + "px";
+      }
+      function place() {
+        if (isMini) placeAtMini();
+        else placeAtHero();
+      }
+
+      function setMini(toMini) {
+        isMini = toMini;
+        if (toMini) {
+          wrap.classList.add("state-mini");
+          wrap.classList.remove("state-hero");
+          photo.classList.remove("playing");
+          place();
+        } else {
+          wrap.classList.add("state-hero");
+          wrap.classList.remove("state-mini");
+          if (started) photo.classList.add("playing");
+          // iOS Safari: defer 2 frames so scroll-snap settles before we
+          // measure the hero-photo's offsetTop. Avoids the video landing on
+          // a stale mid-transit position.
+          place();
+          requestAnimationFrame(() => requestAnimationFrame(place));
+        }
+      }
+
+      const tryPlay = (el) => {
+        const p = el.play();
+        if (p && typeof p.then === "function") p.catch(() => {});
+      };
+
+      // First tap: snap video into hero position (no animation), then fade in
+      // and play. Subsequent taps: toggle play/pause.
+      const toggle = () => {
+        if (!started) {
+          started = true;
+          // Snap to hero with transitions OFF so it doesn't expand from 0×0.
+          wrap.style.transition = "none";
+          setMini(false);
+          void wrap.offsetHeight; // force reflow
+          wrap.style.transition = "";
+          requestAnimationFrame(() => {
+            wrap.classList.add("shown");
+            photo.classList.add("playing");
+            tryPlay(video);
+            phone.dataset.voicePlayed = "true";
+          });
+        } else {
+          if (video.paused) tryPlay(video);
+          else video.pause();
+        }
+      };
+
+      photo.addEventListener("click", toggle);
+      photo.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+      // Tap on the wrapper (covers both hero + mini states).
+      wrap.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!started) return;
+        if (video.paused) {
+          // If video ended, replay from start.
+          if (video.ended || (video.duration && video.currentTime >= video.duration - 0.05)) {
+            video.currentTime = 0;
+          }
+          tryPlay(video);
+        } else {
+          video.pause();
+        }
+      });
+
+      // Progress ring — update on each timeupdate frame.
+      const updateProgress = () => {
+        if (!progressFill) return;
+        const d = video.duration;
+        if (!d || !isFinite(d)) return;
+        const pct = video.currentTime / d;
+        progressFill.style.strokeDashoffset = String(100 * (1 - pct));
+      };
+      video.addEventListener("timeupdate", updateProgress);
+      video.addEventListener("loadedmetadata", updateProgress);
+      video.addEventListener("ended", () => {
+        if (progressFill) progressFill.style.strokeDashoffset = "0";
+      });
+
+      // Card change → switch hero/mini state.
+      const obs = new MutationObserver(() => {
+        if (!started) return;
+        const onHero = phone.dataset.card === "hero";
+        if (onHero === isMini) setMini(!onHero);
+      });
+      obs.observe(phone, { attributes: true, attributeFilter: ["data-card"] });
+
+      // Re-measure on resize (phone shell can change size between desktop+mobile).
+      window.addEventListener("resize", () => { if (started) place(); }, { passive: true });
+      // Also re-measure once images settle.
+      window.addEventListener("load", () => { if (started) place(); });
+      // iOS Safari momentum scroll can settle a beat after the data-card flips —
+      // re-measure once scrolling actually stops so the hero state is correct.
+      let scrollEndTimer = null;
+      const screenEl = document.getElementById("screen");
+      if (screenEl) {
+        screenEl.addEventListener("scroll", () => {
+          clearTimeout(scrollEndTimer);
+          scrollEndTimer = setTimeout(() => {
+            if (started && !isMini) place();
+          }, 120);
+        }, { passive: true });
+      }
+      // Track size changes on the hero photo (image load, etc.) so the
+      // overlay stays glued to it even if its rect shifts post-paint.
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => { if (started && !isMini) place(); });
+        ro.observe(photo);
+      }
+    })();
+
+    /* ---------- GitHub contribution graph (slide 3 / Off Platform) ----------
+       Fills the .gh-graph container with a 16x7 grid of cells with weighted
+       random activity levels. Recent cells (right side) skew greener to imply
+       "active this week". Stable seed so it doesn't reshuffle on every load. */
+    (function () {
+      const graph = document.getElementById("ghGraph");
+      if (!graph) return;
+      // simple seeded PRNG
+      let seed = 42;
+      const rand = () => {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      };
+      const cols = 22, rows = 5;
+      const html = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const recencyBoost = c / cols;
+          const r0 = rand();
+          let level = "";
+          if (r0 < 0.45 - recencyBoost * 0.2) level = "";
+          else if (r0 < 0.65) level = "l1";
+          else if (r0 < 0.82) level = "l2";
+          else if (r0 < 0.94) level = "l3";
+          else level = "l4";
+          html.push(`<div class="gh-cell ${level}"></div>`);
+        }
+      }
+      graph.innerHTML = html.join("");
+    })();
+
+    /* ---------- Capture-state hooks ----------
+       Open the URL with `?state=y2k-entered` to jump to the Y2K card's "entered"
+       state (zoom complete + overlay content visible) on load. Used to capture
+       that exact frame into Figma without manual scrolling. */
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const state = params.get("state");
+      if (!state) return;
+      const apply = () => {
+        if (state === "y2k-entered") {
+          const scene = document.getElementById("y2kZoomScene");
+          if (scene) {
+            const target = scene.offsetTop + scene.offsetHeight - screen.clientHeight - 8;
+            screen.scrollTop = target;
+          }
+        }
+      };
+      // Apply twice — once now, once after a tick so layout settles.
+      apply();
+      setTimeout(apply, 50);
+      setTimeout(apply, 300);
+    })();
+
+    /* ---------- Reveal animations ---------- */
+    const reveals = document.querySelectorAll(".reveal");
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const d = parseInt(e.target.dataset.delay || "0", 10);
+          setTimeout(() => e.target.classList.add("in"), d);
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { root: screen, rootMargin: "0px 0px -10% 0px", threshold: 0.06 });
+    reveals.forEach(el => revealObs.observe(el));
+
+    /* Fallback for items that IntersectionObserver may miss because they're
+       off-screen-right inside a horizontally-scrolling ribbon (e.g. LinkedIn
+       "2021" column at the end of the timeline). After ~800ms, force any
+       still-not-revealed .yr inside the hero ribbon to play its entrance. */
+    setTimeout(() => {
+      document.querySelectorAll(".card-hero .ribbon .yr.reveal:not(.in)").forEach(yr => {
+        const d = parseInt(yr.dataset.delay || "0", 10);
+        setTimeout(() => yr.classList.add("in"), Math.min(d, 200));
+      });
+    }, 800);
+
+    /* ---------- Y2K scroll-driven zoom + entered state + horizontal steps ----------
+       Single sticky stage (280vh) drives three sequential phases:
+         • 0–22%   zoom (circle scales 1 → SCALE_MAX, single-swipe enter)
+         • 22–32%  content (avatar + title + subtitle) fades in
+         • 32–100% step track translates from 0 → -300vw (4 steps × 100vw) */
+    (function () {
+      const scene = document.getElementById("y2kZoomScene");
+      const circle = document.getElementById("y2kCircle");
+      const circleInner = circle && circle.querySelector(".y2k-circle-inner");
+      const content = document.getElementById("y2kContent");
+      const stepTrack = document.getElementById("y2kStepTrack");
+      const screenEl = document.getElementById("screen");
+      if (!scene || !circleInner || !content || !screenEl) return;
+
+      const SCALE_MIN = 1;
+      const SCALE_MAX = 5;
+      const ZOOM_END    = 0.22;
+      const FADE_START  = 0.22;
+      const FADE_END    = 0.32;
+      const STEPS_START = 0.32;
+      let ticking = false;
+
+      const easeOut = (t) => 1 - Math.pow(1 - t, 2);
+
+      function update() {
+        ticking = false;
+        const sceneRect = scene.getBoundingClientRect();
+        const screenRect = screenEl.getBoundingClientRect();
+        const vh = screenEl.clientHeight;
+        const offset = screenRect.top - sceneRect.top;
+        const total = sceneRect.height - vh;
+        const progress = Math.max(0, Math.min(1, offset / total));
+
+        // Phase 1 — zoom
+        const zoomP = Math.max(0, Math.min(1, progress / ZOOM_END));
+        const scale = SCALE_MIN + (SCALE_MAX - SCALE_MIN) * easeOut(zoomP);
+        circleInner.style.setProperty("--zoom-scale", scale.toFixed(3));
+        const curvedOp = progress < ZOOM_END * 0.5 ? 1 : Math.max(0, 1 - (progress - ZOOM_END * 0.5) / (ZOOM_END * 0.5));
+        circleInner.style.setProperty("--zoom-curved-opacity", curvedOp.toFixed(3));
+
+        // Phase 2 — content fade
+        const contentP = Math.max(0, Math.min(1, (progress - FADE_START) / (FADE_END - FADE_START)));
+        content.style.setProperty("--content-opacity", contentP.toFixed(3));
+
+        // Phase 3 — horizontal step translate
+        if (stepTrack) {
+          const stepsP = Math.max(0, Math.min(1, (progress - STEPS_START) / (1 - STEPS_START)));
+          // Map 0 → 1 across 4 steps. Show step 1 at stepsP 0, step 4 at 1.
+          // Cap at 3/4 so step 4 lingers at the end (not overshoot past it).
+          const x = -stepsP * 3 * 100;  // 0 → -300vw
+          stepTrack.style.setProperty("--steps-x", `${x}vw`);
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      }
+
+      screenEl.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      update();
+    })();
+
+    /* ---------- Press feedback ---------- */
+    document.querySelectorAll(".tile-listen, .tile-add, .yr").forEach(el => {
+      el.addEventListener("pointerdown", () => el.style.transform = "scale(0.97)");
+      const reset = () => el.style.transform = "";
+      el.addEventListener("pointerup", reset);
+      el.addEventListener("pointerleave", reset);
+      el.addEventListener("pointercancel", reset);
+    });
+  </script>
+</body>
+</html>
