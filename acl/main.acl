@@ -1,0 +1,7 @@
+owners:
+  - vchao
+  - karcara
+  - amyrober
+  - rriveraa
+
+paths: ['.*']
