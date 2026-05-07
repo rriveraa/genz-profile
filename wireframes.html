@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GenZ Profile — Pending Wireframes</title>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<style>
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    --ink: #0A0A0A;
+    --ink-2: #444;
+    --ink-3: #888;
+    --ink-4: #BBB;
+    --bg: #FFFFFF;
+    --tile: #F1F1F1;
+    --line: #1A1A1A;
+    --hatch: rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #F5F5F5;
+    font-family: var(--font);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    padding: 80px 64px;
+  }
+  .deck-header {
+    max-width: 980px;
+    margin: 0 auto 48px;
+  }
+  .deck-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+  .deck-title {
+    font-size: 56px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .deck-sub {
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--ink-2);
+    max-width: 720px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 64px 56px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .frame {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .frame-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+  .frame-name {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .frame-tag {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-bottom: 16px;
+    line-height: 1.35;
+  }
+  /* Phone shell — wireframe spec, no decorative shadows */
+  .phone {
+    width: 100%;
+    aspect-ratio: 393 / 760;
+    border-radius: 44px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .phone::before {
+    content: "";
+    position: absolute;
+    top: 8px; left: 50%; transform: translateX(-50%);
+    width: 88px; height: 22px;
+    background: var(--line);
+    border-radius: 999px;
+    z-index: 5;
+  }
+  .phone::after {
+    content: "";
+    position: absolute;
+    bottom: 6px; left: 50%; transform: translateX(-50%);
+    width: 100px; height: 4px;
+    background: var(--line);
+    border-radius: 999px;
+    z-index: 5;
+  }
+  .status {
+    position: absolute; top: 8px; left: 24px; right: 24px;
+    height: 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; font-weight: 500;
+    color: var(--ink);
+    z-index: 4;
+  }
+  .status .right { letter-spacing: 0.4em; }
+  .chrome {
+    position: absolute; top: 36px; left: 12px; right: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 3;
+  }
+  .fab {
+    width: 28px; height: 28px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    display: grid; place-items: center;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .dd {
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 500;
+    color: var(--ink);
+  }
+  .dd::after {
+    content: "▾";
+    font-size: 8px;
+    line-height: 1;
+  }
+  /* Card body */
+  .body {
+    position: absolute; top: 78px; left: 16px; right: 16px; bottom: 64px;
+    display: flex; flex-direction: column;
+  }
+  .mega {
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .mega.smaller {
+    font-size: 32px;
+  }
+  /* Wireframe boxes */
+  .box {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    position: relative;
+  }
+  .box.gray { background: var(--tile); }
+  .box.dashed { border-style: dashed; }
+  .box.x::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)),
+      linear-gradient(to top right, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px));
+    opacity: 0.18;
+    border-radius: inherit;
+  }
+  .label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--ink-2);
+  }
+  .label.uc {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    font-size: 9.5px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .pill.solid { background: var(--ink); color: var(--bg); }
+  .pill.gray  { background: var(--tile); border-color: var(--ink-4); color: var(--ink-2); }
+  .chip {
+    width: 22px; height: 22px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--bg);
+    display: grid; place-items: center;
+    font-size: 9px;
+    font-weight: 600;
+  }
+  .avatar {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--tile);
+    border: 1px solid var(--line);
+  }
+  .avatar.lg { width: 36px; height: 36px; }
+  /* Bento grid */
+  .bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4px;
+    row-gap: 8px;
+    flex: 1;
+  }
+  .bento .span-2 { grid-column: span 2; }
+  .tile {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  .tile.span-2 { grid-column: span 2; aspect-ratio: 2.06; }
+  .tile-photo {
+    flex: 1;
+    background: var(--tile);
+    border-radius: 8px;
+    border: 1px solid var(--ink-4);
+    position: relative;
+    overflow: hidden;
+  }
+  .tile-photo::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px)),
+      linear-gradient(to top right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px));
+    border-radius: inherit;
+  }
+  .tile-foot {
+    position: absolute; left: 8px; right: 8px; bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 2;
+  }
+  /* Bottom CTA */
+  .cta-bar {
+    position: absolute; left: 16px; right: 16px; bottom: 18px;
+    display: flex; align-items: center; gap: 6px;
+    z-index: 3;
+  }
+  .cta-ask {
+    flex: 1;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0 12px;
+    display: flex; align-items: center;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .cta-connect {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    display: grid; place-items: center;
+    font-size: 12px;
+  }
+  /* Specific tile contents */
+  .num-mega {
+    font-size: 56px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stat-row {
+    display: flex; justify-content: space-between;
+    align-items: baseline;
+    margin-top: auto;
+  }
+  /* Quote tile */
+  .quote {
+    flex: 1;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+  }
+  .quote p {
+    font-size: 13px;
+    line-height: 1.32;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+  }
+  .quote .by {
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 8px;
+  }
+  .quote .by-text {
+    font-size: 10px;
+    line-height: 1.2;
+    color: var(--ink-2);
+  }
+  /* List rows */
+  .row-list {
+    display: flex; flex-direction: column;
+  }
+  .row-list .row {
+    padding: 8px 0;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--ink-4);
+    font-size: 11px;
+  }
+  .row-list .row:last-child { border-bottom: none; }
+  .row-list .row .num { width: 18px; color: var(--ink-3); font-size: 9.5px; letter-spacing: 0.06em; }
+  .row-list .row .label-row { flex: 1; color: var(--ink); font-weight: 500; letter-spacing: -0.01em; }
+  .row-list .row .meta { color: var(--ink-3); font-size: 10px; }
+  /* Tag cluster */
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  /* Calendar mini */
+  .cal {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-top: 6px;
+  }
+  .cal .d {
+    aspect-ratio: 1;
+    border: 1px solid var(--ink-4);
+    border-radius: 4px;
+    display: grid; place-items: center;
+    font-size: 9px;
+    color: var(--ink-3);
+  }
+  .cal .d.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .cal .d.head { border: none; color: var(--ink-3); font-size: 8px; letter-spacing: 0.04em; aspect-ratio: auto; padding-bottom: 2px; }
+  /* Spec footer below each phone */
+  .spec {
+    margin-top: 12px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .spec b { color: var(--ink); font-weight: 500; }
+  /* Rationale block — beyond pixels: the idea + doc reconciliation */
+  .rationale {
+    margin-top: 12px;
+    padding: 14px;
+    background: var(--bg);
+    border: 1px solid var(--ink-4);
+    border-radius: 12px;
+  }
+  .rat-block + .rat-block {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ink-4);
+  }
+  .rat-eyebrow {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .rat-block p {
+    font-size: 12px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0 0 6px 0;
+  }
+  .rat-block p:last-child { margin-bottom: 0; }
+  .rat-block ul {
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  .rat-block li {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--ink-2);
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 5px;
+  }
+  .rat-block li:last-child { margin-bottom: 0; }
+  .rat-block li::before {
+    content: "›";
+    position: absolute;
+    left: 2px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .rat-block em {
+    font-style: normal;
+    color: var(--ink);
+    background: rgba(0,0,0,0.05);
+    padding: 0 3px;
+    border-radius: 2px;
+  }
+
+  /* ========== SLIDE-SPECIFIC LAYOUTS ========== */
+
+  /* A: Currently Building */
+  .a-projects { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; row-gap: 8px; flex: 1; }
+  .a-projects .tile { padding: 8px; }
+  .a-projects .meta-row {
+    margin-top: 6px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .a-projects .proj-title { font-size: 12px; font-weight: 500; letter-spacing: -0.01em; }
+
+  /* B: Brought up for */
+  .b-quotes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; row-gap: 8px; flex: 1; }
+  .b-quotes .tile { padding: 10px; }
+  .b-quotes .tile.span-2 { aspect-ratio: 2.06; }
+
+  /* C: Sound */
+  .c-stage { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .c-wave {
+    height: 88px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 6px;
+    background: var(--bg);
+  }
+  .c-wave .wave {
+    flex: 1;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--ink) 0 1.5px,
+        transparent 1.5px 4px);
+    mask: linear-gradient(to top,
+      transparent 0%,
+      black 20%,
+      black 80%,
+      transparent 100%);
+  }
+  .c-wave .meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-2); }
+  .c-podcast .row .chip-pod { width: 22px; height: 22px; background: var(--tile); border: 1px solid var(--ink-4); border-radius: 4px; }
+
+  /* D: Influences */
+  .d-grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 4px; row-gap: 4px; flex: 1; }
+  .d-cell {
+    aspect-ratio: 2/3;
+    border: 1px solid var(--ink-4);
+    border-radius: 6px;
+    background: var(--tile);
+    position: relative;
+    overflow: hidden;
+    padding: 6px;
+    display: flex; align-items: flex-end;
+    font-size: 8.5px;
+    color: var(--ink-2);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .d-cell::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px));
+    opacity: 0.7;
+  }
+
+  /* E: Open to */
+  .e-stage { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .e-cta {
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 16px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .e-cta .e-cta-title { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+  .e-cta .e-cta-sub { font-size: 11px; color: rgba(255,255,255,0.7); }
+
+  /* ===== EXISTING HIGH-FI WIREFRAMES ===== */
+  /* Section divider */
+  .section-divider {
+    max-width: 1400px;
+    margin: 0 auto 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--ink-4);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-divider:first-of-type { border-top: none; padding-top: 0; }
+  .section-divider .stage-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .section-divider .stage-title {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .grid + .section-divider { margin-top: 80px; }
+
+  /* PROFILE (hero) */
+  .x1-grid {
+    display: grid;
+    grid-template-columns: 0.7fr 0.85fr 1fr;
+    grid-template-rows: auto auto auto auto auto 1fr auto;
+    column-gap: 6px;
+    row-gap: 10px;
+    flex: 1;
+  }
+  .x1-mega {
+    grid-column: 2 / -1; grid-row: 1;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+    color: var(--ink);
+  }
+  .x1-crumb {
+    grid-column: 1; grid-row: 2;
+    align-self: center;
+    font-size: 10px; font-weight: 500;
+    color: var(--ink);
+  }
+  .x1-crowd {
+    grid-column: 2 / -1; grid-row: 2;
+    align-self: center;
+    display: flex; align-items: center; gap: 4px;
+    font-size: 10px; color: var(--ink-2);
+  }
+  .x1-crowd .stack { display: flex; }
+  .x1-crowd .stack .avatar { width: 16px; height: 16px; margin-left: -4px; }
+  .x1-crowd .stack .avatar:first-child { margin-left: 0; }
+  .x1-photo {
+    grid-column: 1 / span 2; grid-row: 3 / span 2;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--tile);
+    position: relative;
+    display: grid; place-items: center;
+    overflow: hidden;
+  }
+  .x1-photo::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px)),
+      linear-gradient(to top right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px));
+  }
+  .x1-photo .play {
+    position: absolute;
+    bottom: 8px; left: 8px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    display: grid; place-items: center;
+    font-size: 8px;
+  }
+  .x1-tile-listen {
+    grid-column: 3; grid-row: 3;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    aspect-ratio: 1;
+    padding: 6px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-size: 10px; font-weight: 500;
+  }
+  .x1-tile-add {
+    grid-column: 3; grid-row: 4;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    aspect-ratio: 1;
+    padding: 6px;
+    background: var(--tile);
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-size: 10px; font-weight: 500;
+  }
+  .x1-tile-listen .ic, .x1-tile-add .ic {
+    width: 18px; height: 18px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
+    font-size: 10px;
+  }
+  .x1-albums-label {
+    grid-column: 1; grid-row: 5;
+    align-self: start;
+    padding-top: 2px;
+    font-size: 10px; font-weight: 500;
+    color: var(--ink);
+  }
+  .x1-subtitle {
+    grid-column: 2 / -1; grid-row: 5;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+  }
+  .x1-subtitle .quiet { color: var(--ink-3); }
+  .x1-ribbon {
+    grid-column: 1 / -1; grid-row: 7;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+  .x1-yr {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .x1-yr .thumb-stack {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid var(--ink-4);
+    border-radius: 8px;
+    background: var(--tile);
+    position: relative;
+  }
+  .x1-yr .thumb-stack::after {
+    content: "";
+    position: absolute;
+    top: 2px; right: 2px;
+    width: 50%; height: 50%;
+    border: 1px solid var(--ink-4);
+    border-radius: 4px;
+    background: var(--bg);
+  }
+  .x1-yr.active .thumb-stack { border-color: var(--ink); border-width: 1.5px; }
+  .x1-yr .y {
+    font-size: 8.5px;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+  .x1-yr.active .y { color: var(--ink); }
+
+  /* Y2K case study (entered state) */
+  .x2-stage {
+    flex: 1;
+    position: relative;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: -10px -10px;
+    padding: 16px;
+  }
+  .x2-marquee {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: space-around;
+    pointer-events: none;
+  }
+  .x2-marquee .row {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: rgba(255,255,255,0.08);
+    white-space: nowrap;
+    transform: translateX(-12%);
+  }
+  .x2-marquee .row:nth-child(even) { transform: translateX(-28%); }
+  .x2-circle {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 86%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -55%);
+    border-radius: 50%;
+    background: var(--tile);
+    overflow: hidden;
+  }
+  .x2-circle::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px)),
+      linear-gradient(to top right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px));
+  }
+  .x2-title-block {
+    position: absolute;
+    top: 56%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    text-align: left;
+    z-index: 2;
+  }
+  .x2-title-block .kn {
+    display: inline-block;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 1px 4px;
+    margin: 1px 0;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  .x2-title-block .sub {
+    display: block;
+    font-size: 9px;
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+    color: var(--bg);
+    background: var(--ink);
+    padding: 2px 4px;
+    width: max-content;
+  }
+  .x2-step {
+    position: absolute;
+    bottom: 16px; left: 16px; right: 16px;
+    display: flex; gap: 8px; align-items: flex-start;
+    z-index: 2;
+  }
+  .x2-step-num {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 9px;
+    font-weight: 500;
+    padding: 2px 4px;
+    line-height: 1.2;
+  }
+  .x2-step-text {
+    flex: 1; display: flex; flex-direction: column; gap: 4px;
+  }
+  .x2-step-text .pri,
+  .x2-step-text .sec {
+    background: var(--bg);
+    color: var(--ink);
+    padding: 2px 4px;
+    font-size: 11px;
+    line-height: 1.2;
+    width: max-content;
+  }
+  .x2-step-text .sec { font-size: 10px; color: var(--ink-2); }
+  .x2-stage .chrome-overlay {
+    position: absolute; top: -68px; left: -22px; right: -22px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0;
+    z-index: 5;
+  }
+
+  /* Off Platform (existing) — uses prototype's bento patterns */
+  .x3-stage { flex: 1; display: flex; flex-direction: column; }
+  .x3-mega {
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .x3-bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4px;
+    row-gap: 8px;
+    flex: 1;
+  }
+  .x3-bento .tile {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+    padding: 4px;
+    display: flex;
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  .x3-bento .tile.span-2 { grid-column: span 2; aspect-ratio: 2.06; }
+  .x3-bento .tile-photo {
+    flex: 1;
+    background: var(--tile);
+    border-radius: 8px;
+    border: 1px solid var(--ink-4);
+    position: relative;
+    overflow: hidden;
+  }
+  .x3-bento .tile-photo::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px)),
+      linear-gradient(to top right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px));
+  }
+  .x3-bento .tile-foot {
+    position: absolute; left: 8px; right: 8px; bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 2;
+  }
+  .x3-arena-row {
+    flex: 1;
+    display: flex;
+    gap: 4px;
+    width: 100%;
+  }
+  .x3-arena-row .ar-main { flex: 1; min-width: 0; position: relative; border: 1px solid var(--ink-4); border-radius: 8px; background: var(--tile); overflow: hidden; }
+  .x3-arena-row .ar-thumb { width: 36px; flex-shrink: 0; border: 1px solid var(--ink-4); border-radius: 8px; background: var(--tile); }
+  .x3-arena-row .ar-sliver { width: 6px; flex-shrink: 0; border: 1px solid var(--ink-4); border-radius: 8px; background: var(--tile); }
+  .x3-arena-row .ar-main::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px));
+    opacity: 0.7;
+  }
+  .x3-vinyl {
+    flex: 1;
+    background: var(--tile);
+    border-radius: 8px;
+    border: 1px solid var(--ink-4);
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 6px;
+  }
+  .x3-vinyl .track { font-size: 11px; font-weight: 500; color: var(--ink); }
+  .x3-vinyl .artist { font-size: 9px; font-weight: 500; color: var(--ink-3); margin-top: 2px; }
+  .x3-vinyl .disc {
+    position: absolute;
+    bottom: -32%;
+    left: 50%;
+    width: 76%;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .x3-vinyl .disc::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 36%; aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--tile);
+    border: 1px solid var(--bg);
+  }
+  .x3-gh-stage {
+    flex: 1;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 6px;
+    display: flex; flex-direction: column;
+    border: 1px solid var(--ink-4);
+  }
+  .x3-gh-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 4px;
+  }
+  .x3-gh-graph {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 1px;
+    align-content: center;
+  }
+  .x3-gh-cell {
+    aspect-ratio: 1;
+    background: var(--ink-4);
+    opacity: 0.4;
+  }
+  .x3-gh-cell.lit { background: var(--ink); opacity: 1; }
+  .x3-gh-cell.dim { opacity: 0.6; }
+  .x3-gh-caption { font-size: 9.5px; color: var(--ink-3); text-align: center; margin-top: 4px; font-weight: 500; }
+
+  /* F: Wrapped */
+  .f-headline {
+    font-size: 80px;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height: 0.92;
+    margin-bottom: 4px;
+  }
+  .f-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; flex: 1; }
+  .f-stat {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    aspect-ratio: 1.1;
+  }
+  .f-stat.span-2 { grid-column: span 2; aspect-ratio: 2.4; padding: 12px; }
+  .f-stat-num {
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .f-stat-num.lg { font-size: 56px; }
+  .f-stat-label {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+
+  /* ===== VISION WIREFRAMES (Stage 3) ===== */
+
+  /* G · Year in pixels — 7×52 calendar grid */
+  .g-mega {
+    font-size: 64px;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .g-sub { font-size: 11px; color: var(--ink-3); margin-bottom: 12px; letter-spacing: -0.005em; }
+  .g-cal {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 2px;
+    flex: 1;
+    align-content: start;
+  }
+  .g-cal-week { display: grid; grid-template-rows: repeat(28, 1fr); gap: 2px; }
+  .g-cal .cell { aspect-ratio: 1; background: var(--ink-4); opacity: 0.25; border-radius: 1px; }
+  .g-cal .cell.k1 { background: var(--ink); opacity: 1; }
+  .g-cal .cell.k2 { background: var(--ink); opacity: 0.65; }
+  .g-cal .cell.k3 { background: var(--ink); opacity: 0.4; }
+  .g-cal .cell.k4 { background: var(--ink-3); opacity: 0.7; }
+  .g-legend {
+    display: flex; flex-wrap: wrap; gap: 8px 12px;
+    margin-top: 10px;
+    font-size: 9px;
+    color: var(--ink-2);
+    letter-spacing: -0.005em;
+  }
+  .g-legend .dot { width: 8px; height: 8px; display: inline-block; vertical-align: middle; margin-right: 4px; }
+
+  /* O · Career routes — transit map style */
+  .o-stage { flex: 1; display: flex; flex-direction: column; }
+  .o-mega {
+    font-size: 48px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .o-map {
+    flex: 1;
+    position: relative;
+    padding: 10px 32px 10px 6px;
+  }
+  .o-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--ink);
+  }
+  .o-line.l1 { left: 22%; }
+  .o-line.l2 { left: 44%; }
+  .o-line.l3 { left: 66%; }
+  .o-line.dotted { background: repeating-linear-gradient(to bottom, var(--ink) 0 4px, transparent 4px 8px); }
+  .o-station {
+    position: absolute;
+    width: 12px; height: 12px;
+    border: 2px solid var(--ink);
+    background: var(--bg);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .o-station.solid { background: var(--ink); }
+  .o-station.transfer { background: var(--bg); width: 16px; height: 16px; border-width: 2.5px; }
+  .o-yr {
+    position: absolute;
+    right: 0;
+    transform: translateY(-50%);
+    font-size: 10px; font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .o-yr .label { display: block; font-size: 9px; color: var(--ink-3); margin-top: 1px; font-weight: 400; }
+  .o-legend {
+    display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;
+    font-size: 9px;
+    color: var(--ink-2);
+  }
+  .o-legend .swatch { width: 10px; height: 2px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+
+  /* P · Profile as feed */
+  .p-mega { font-size: 38px; font-weight: 400; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 12px; }
+  .p-feed {
+    flex: 1;
+    display: flex; flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .p-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex; flex-direction: column; gap: 4px;
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+  .p-card.dark { background: var(--ink); color: var(--bg); }
+  .p-card .p-eyebrow { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 500; }
+  .p-card.dark .p-eyebrow { color: rgba(255,255,255,0.65); }
+  .p-card .p-quote {
+    font-size: 14px;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+    color: inherit;
+  }
+  .p-card .p-meta {
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 2px;
+    font-size: 9.5px; color: var(--ink-3);
+  }
+  .p-card.dark .p-meta { color: rgba(255,255,255,0.55); }
+  .p-card .p-thumb {
+    height: 56px;
+    background: var(--tile);
+    border: 1px solid var(--ink-4);
+    border-radius: 6px;
+    margin-top: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .p-card .p-thumb::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px));
+  }
+  .p-wave {
+    height: 24px;
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 3px);
+    mask: linear-gradient(to top, transparent 0%, black 30%, black 70%, transparent 100%);
+    margin-top: 4px;
+  }
+
+  /* Q · Now (immersive presence) */
+  .q-imm-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(110% 70% at 50% 25%, rgba(0,0,0,0.04) 0%, transparent 55%),
+      radial-gradient(120% 70% at 50% 110%, rgba(0,0,0,0.07) 0%, transparent 55%),
+      linear-gradient(to bottom, #FAFAFA 0%, #F0F0F0 100%);
+    z-index: -1;
+    border-radius: inherit;
+  }
+  .q-stage {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 6px;
+  }
+  .q-live {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-2);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .q-live::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .q-avatar {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    background: var(--ink-3);
+    border: 4px solid var(--bg);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.05);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .q-avatar::after {
+    content: "";
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 3px solid var(--bg);
+  }
+  .q-name {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .q-action {
+    font-size: 13px;
+    color: var(--ink-2);
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .q-where {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    letter-spacing: -0.005em;
+    margin-bottom: 22px;
+  }
+  .q-avail {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .q-avail .arrow { color: var(--ink-3); }
+  .q-feed {
+    width: 100%;
+    margin-top: auto;
+    display: flex; flex-direction: column;
+    text-align: left;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--ink-4);
+    border-radius: 14px;
+    padding: 6px 12px;
+    backdrop-filter: blur(8px);
+  }
+  .q-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--ink-4);
+    font-size: 10.5px;
+  }
+  .q-row:last-child { border-bottom: none; }
+  .q-row .when { color: var(--ink-3); width: 32px; font-size: 9px; letter-spacing: -0.005em; }
+  .q-row .what { flex: 1; color: var(--ink); }
+
+  /* R · Ask Maya AI (chat sheet) */
+  .r-stage { flex: 1; display: flex; flex-direction: column; }
+  .r-imm-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(70% 50% at 30% 0%, rgba(0,0,0,0.05) 0%, transparent 60%),
+      linear-gradient(to bottom, #F4F1EC 0%, #FAFAFA 60%);
+    z-index: -1;
+    border-radius: inherit;
+  }
+  .r-profile-strip {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding-bottom: 12px;
+  }
+  .r-avatar-md {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--ink-3);
+    flex-shrink: 0;
+  }
+  .r-name { font-size: 20px; font-weight: 500; letter-spacing: -0.025em; line-height: 1; margin-bottom: 4px; }
+  .r-role { font-size: 11px; color: var(--ink-2); letter-spacing: -0.005em; margin-bottom: 8px; }
+  .r-stats {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 9.5px;
+    color: var(--ink-2);
+  }
+  .r-stat-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px;
+    background: var(--bg);
+    border: 1px solid var(--ink-4);
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .r-stat-pill .ic { font-size: 10px; }
+  .r-card {
+    border-radius: 16px;
+    background: var(--bg);
+    border: 1px solid var(--ink-4);
+    padding: 12px;
+    flex: 1;
+    display: flex; flex-direction: column;
+    margin-top: 4px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  }
+  .r-card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .r-card-title {
+    font-size: 18px; font-weight: 500;
+    letter-spacing: -0.025em;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .r-card-title .ic { font-size: 12px; }
+  .r-input {
+    border: 1px solid var(--ink-4);
+    border-radius: 12px;
+    padding: 12px;
+    min-height: 60px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .r-input .ph { font-size: 12px; color: var(--ink-3); }
+  .r-input-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .r-input-row .plus {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-4);
+    display: grid; place-items: center;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .r-voice-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .r-chips {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .r-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px;
+    border: 1px solid var(--ink-4);
+    border-radius: 999px;
+    font-size: 10.5px;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .r-chip .ic { font-size: 9px; }
+  .r-section { margin-top: auto; }
+  .r-section-title {
+    font-size: 13px; font-weight: 500;
+    letter-spacing: -0.018em;
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 6px;
+  }
+  .r-section-title .star { color: var(--ink); }
+  .r-getlist .row {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 8px 0;
+    border-top: 1px solid var(--ink-4);
+    font-size: 10px;
+  }
+  .r-getlist .row .ic-sq {
+    width: 18px; height: 18px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .r-getlist .row .col { flex: 1; }
+  .r-getlist .row .col b { font-size: 11px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 1px; }
+  .r-getlist .row .col span { font-size: 9.5px; color: var(--ink-2); line-height: 1.25; }
+
+  /* S · Voice mode (immersive agent call) */
+  .s-imm-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 45% at 50% 35%, rgba(0,0,0,0.06) 0%, transparent 70%),
+      radial-gradient(80% 60% at 80% 90%, rgba(0,0,0,0.04) 0%, transparent 60%),
+      linear-gradient(135deg, #F1ECE6 0%, #ECECF1 50%, #F1E9EC 100%);
+    z-index: -1;
+    border-radius: inherit;
+  }
+  .s-stage {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 0 16px;
+  }
+  .s-cc {
+    position: absolute;
+    top: 36px; right: 12px;
+    width: 32px; height: 22px;
+    border: 1.5px solid var(--line);
+    border-radius: 5px;
+    display: grid; place-items: center;
+    font-size: 8.5px; font-weight: 600;
+    background: var(--bg);
+  }
+  .s-avatar {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: var(--ink-3);
+    border: 6px solid var(--bg);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.16), 0 2px 6px rgba(0,0,0,0.08);
+    position: relative;
+    margin-bottom: 24px;
+  }
+  .s-avatar::before {
+    content: "";
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.06);
+    pointer-events: none;
+  }
+  .s-avatar::after {
+    content: "";
+    position: absolute;
+    inset: -38px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.04);
+    pointer-events: none;
+  }
+  .s-name {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .s-role {
+    font-size: 12px;
+    color: var(--ink-2);
+    letter-spacing: -0.005em;
+    margin-bottom: 16px;
+  }
+  .s-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .s-status .dots {
+    display: inline-flex; gap: 2px;
+  }
+  .s-status .dots span {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .s-controls {
+    position: absolute;
+    bottom: 32px;
+    left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px;
+  }
+  .s-ctrl {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.08);
+    border: none;
+    display: grid; place-items: center;
+    font-size: 16px;
+    color: var(--ink);
+    backdrop-filter: blur(10px);
+  }
+  .s-ctrl.end {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  /* M · Quantified creative */
+  .m-mega { font-size: 32px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; margin-bottom: 10px; }
+  .m-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .m-stat {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px;
+    aspect-ratio: 1.4;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .m-stat-num { font-size: 24px; font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
+  .m-stat-label { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); font-weight: 500; }
+  .m-chart {
+    flex: 1;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex; flex-direction: column;
+    gap: 6px;
+  }
+  .m-chart-label { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); font-weight: 500; }
+  .m-chart-bars { flex: 1; display: flex; gap: 4px; align-items: flex-end; }
+  .m-chart-bars .bar {
+    flex: 1;
+    background: var(--ink);
+    border-radius: 1px 1px 0 0;
+  }
+  .m-chart-axis {
+    display: flex; justify-content: space-between;
+    font-size: 8px;
+    color: var(--ink-3);
+  }
+  .m-streak {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+
+  /* J · Receipts (process artifacts) */
+  .j-mega { font-size: 32px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; margin-bottom: 8px; }
+  .j-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 6px;
+  }
+  .j-card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 4px 4px 6px;
+    display: flex; flex-direction: column; gap: 4px;
+    transform: rotate(0deg);
+  }
+  .j-card.tilt-l { transform: rotate(-1.2deg); }
+  .j-card.tilt-r { transform: rotate(1.4deg); }
+  .j-card .photo {
+    aspect-ratio: 4/5;
+    background: var(--tile);
+    border: 1px solid var(--ink-4);
+    position: relative;
+    overflow: hidden;
+  }
+  .j-card .photo::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--ink-4) 50%, transparent calc(50% + 0.5px));
+  }
+  .j-card .cap {
+    font-size: 8.5px;
+    color: var(--ink-2);
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    padding: 0 2px;
+  }
+  .j-card.span-2 { grid-column: span 2; }
+  .j-card.span-2 .photo { aspect-ratio: 2/1; }
+
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    body { padding: 32px 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .deck-title { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="deck-header">
+  <div class="deck-eyebrow">GenZ Profile · Pending sections</div>
+  <h1 class="deck-title">Wireframes</h1>
+  <p class="deck-sub">High-fidelity, black-and-white wireframes for six pending sections of Maya Solano's profile, mapping to the LinkedIn profile redesign doc themes (representation, multi-role, personality leaks, bento as content, per-section CTAs, recap moment).</p>
+</header>
+
+<div class="section-divider">
+  <div>
+    <div class="stage-eyebrow">Stage 1 / 2</div>
+    <div class="stage-title">Built so far</div>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- ========================================================== -->
+  <!-- 1. PROFILE / HERO ========================================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">1 · Identity</div>
+    <div class="frame-name">Profile / Hero</div>
+    <div class="frame-tag">Tap-to-play voice video. Asymmetric 3-col grid creates a rhythm-break under "Maya Solano".</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Profile</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="x1-grid">
+          <div class="x1-mega">Maya<br>Solano</div>
+          <div class="x1-crumb">Profile</div>
+          <div class="x1-crowd">
+            <span class="stack">
+              <span class="avatar"></span><span class="avatar"></span><span class="avatar"></span>
+            </span>
+            <span><b>+612</b> people</span>
+          </div>
+          <div class="x1-photo">
+            <span class="play">▸</span>
+          </div>
+          <div class="x1-tile-listen">
+            <div class="ic">+</div>
+            <div>Connect</div>
+          </div>
+          <div class="x1-tile-add">
+            <div class="ic">≋</div>
+            <div>Ask about<br>me</div>
+          </div>
+          <div class="x1-albums-label">Experience</div>
+          <div class="x1-subtitle">Whisper Studio As A Brand Designer Working <span class="quiet">At The Intersection Of Culture And Product.</span></div>
+          <div class="x1-ribbon">
+            <div class="x1-yr active"><div class="thumb-stack"></div><div class="y">2026</div></div>
+            <div class="x1-yr"><div class="thumb-stack"></div><div class="y">2025</div></div>
+            <div class="x1-yr"><div class="thumb-stack"></div><div class="y">2024</div></div>
+            <div class="x1-yr"><div class="thumb-stack"></div><div class="y">2023</div></div>
+            <div class="x1-yr"><div class="thumb-stack"></div><div class="y">2022</div></div>
+            <div class="x1-yr"><div class="thumb-stack"></div><div class="y">Joined</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="spec"><b>Layout:</b> 3-col grid (0.7fr / 0.85fr / 1fr). Photo bleeds across cols 1-2 (rhythm-break). Career milestone ribbon at the bottom — polaroid stacks, L→R cascade reveal. <b>Hero photo</b> taps to play voice intro that morphs into a 54px mini-circle once user scrolls past.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>"Profile" should feel like an introduction, not a CV header. Tap-to-play voice converts a static name + photo into a present-tense moment of meeting Maya. The asymmetric grid + polaroid milestone stacks signal that even the basics can read as composed and intentional, not utilitarian.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Profile must represent the member</em> — voice is the most direct identity channel</li>
+          <li><em>Bento as the richest content type</em> — Connect / Ask tiles + photo + ribbon as a composed opener</li>
+          <li>Counters "static portrait" with literal motion + sound</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- 2. Y2K GENERATOR (case study) ============================= -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">2 · Deep work</div>
+    <div class="frame-name">Now building / Y2K Generator</div>
+    <div class="frame-tag">Scroll-driven zoom into a circle that becomes the canvas. Horizontal step carousel inside.</div>
+    <div class="phone">
+      <div class="status" style="color: var(--bg); z-index: 6;"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab" style="border-color: var(--bg); color: var(--bg);">‹</div>
+        <div class="dd" style="background: var(--bg); color: var(--ink); border-color: var(--bg);">Now building</div>
+        <div class="fab" style="border-color: var(--bg); color: var(--bg);">⋯</div>
+      </div>
+      <div class="body">
+        <div class="x2-stage">
+          <div class="x2-marquee">
+            <div class="row">PROJECTS PROJECTS PROJECTS</div>
+            <div class="row">PROJECTS PROJECTS PROJECTS</div>
+            <div class="row">PROJECTS PROJECTS PROJECTS</div>
+            <div class="row">PROJECTS PROJECTS PROJECTS</div>
+            <div class="row">PROJECTS PROJECTS PROJECTS</div>
+            <div class="row">PROJECTS PROJECTS PROJECTS</div>
+          </div>
+          <div class="x2-circle"></div>
+          <div class="x2-title-block">
+            <span class="kn">Y2K</span><br>
+            <span class="kn">Generator</span>
+            <span class="sub">Personal Project · public beta</span>
+          </div>
+          <div class="x2-step">
+            <div class="x2-step-num">02<br>THE BUILD</div>
+            <div class="x2-step-text">
+              <div class="pri">Image-to-glyph generator + 14 templates.</div>
+              <div class="sec">Drop a phrase, get a chunky bevel-and-emboss header.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask" style="background: var(--bg); border-color: var(--bg); color: var(--ink-3);">ask about this…</div>
+        <div class="cta-connect" style="background: var(--bg); color: var(--ink);">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Sequence:</b> 0–22% scroll = circle scales 1→4.5×. 22–32% = title fades in. 32–100% = 4 horizontal step rows slide L←R. <b>Bg:</b> staggered "PROJECTS" marquee in gray. Knockout-style text blocks (white bg, black text). NOW BUILDING curved text orbits the circle in idle state.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>One project, deeply told. Scroll-driven zoom forces attention; horizontal step rows are a comic-book unfold of brief → build → result → launch. A profile shouldn't list 10 projects with bullets — it should let one project breathe so the reader feels the shape of the work, not just the metadata.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Make profile points-oriented (nudge vs. paragraph)</em> — story replaces résumé bullet</li>
+          <li><em>Profiles as content type to feed</em> — this slide consumed as a story, not as metadata</li>
+          <li>Counters "monolithic profile" with one immersive deep-dive worth lingering on</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- 3. OFF PLATFORM =========================================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">3 · Personality leaks</div>
+    <div class="frame-name">Off platform / This week</div>
+    <div class="frame-tag">Bento of weekly digital footprint. Rich, photo-first tiles with brand chips + status pills.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Off platform</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="x3-stage">
+          <div class="x3-mega">This week</div>
+          <div class="x3-bento">
+            <!-- Are.na hero -->
+            <div class="tile span-2">
+              <div class="x3-arena-row">
+                <div class="ar-main">
+                  <div class="tile-foot">
+                    <div class="chip">A</div>
+                    <span class="pill" style="background: var(--ink); color: var(--bg); border-color: var(--ink);">Recently saved</span>
+                  </div>
+                </div>
+                <div class="ar-thumb"></div>
+                <div class="ar-sliver"></div>
+              </div>
+            </div>
+            <!-- TikTok -->
+            <div class="tile">
+              <div class="tile-photo"></div>
+              <div class="tile-foot">
+                <div class="chip">▸</div>
+                <span class="pill" style="background: var(--ink); color: var(--bg); border-color: var(--ink);">2h ago</span>
+              </div>
+            </div>
+            <!-- Spotify (vinyl) -->
+            <div class="tile">
+              <div class="x3-vinyl">
+                <div class="track">Espresso</div>
+                <div class="artist">Sabrina Carpenter</div>
+                <div class="disc"></div>
+              </div>
+              <div class="tile-foot">
+                <div class="chip">♫</div>
+                <span class="pill gray">On repeat</span>
+              </div>
+            </div>
+            <!-- GitHub wide -->
+            <div class="tile span-2">
+              <div class="x3-gh-stage">
+                <div class="x3-gh-head">
+                  <div class="chip">⌘</div>
+                  <span class="pill gray">This week</span>
+                </div>
+                <div class="x3-gh-graph">
+                  <!-- ~100 cells, mostly lit -->
+                  <div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell dim"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell dim"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell dim"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell dim"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div>
+                  <div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell dim"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell dim"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell dim"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div>
+                  <div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div><div class="x3-gh-cell"></div><div class="x3-gh-cell lit"></div>
+                </div>
+                <div class="x3-gh-caption">12 commits / across 3 repos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Bento:</b> Are.na hero (wide, peeking thumbs) → TikTok | Spotify (vinyl spinner with album label) → GitHub wide (32-col contribution graph). <b>Chips</b> 24px brand marks top-right. <b>Mega title</b> "This week" follows slide 1 grid pattern but at 56px Regular.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>Maya isn't only LinkedIn. The bento aggregates her off-platform life — what she's listening to, watching, saving, shipping — into a weekly digest. Personality leaks framed editorially, not as integrations or third-party badges. The point isn't "Spotify connected"; it's <em>this is how she moves through a week</em>.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Personality leaks from other platforms</em> — direct implementation</li>
+          <li><em>Bento as the richest content type</em></li>
+          <li><em>Profile content allows for representing nuance</em> — what someone consumes is part of who they are</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-divider">
+  <div>
+    <div class="stage-eyebrow">Stage 2 / 2</div>
+    <div class="stage-title">Pending</div>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- ========================================================== -->
+  <!-- A. CURRENTLY BUILDING ===================================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">A · Multi-role</div>
+    <div class="frame-name">Currently building</div>
+    <div class="frame-tag">In-flight projects, not just shipped résumé bullets. Status pills + last-touched.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Currently</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="mega">In flight</div>
+        <div class="a-projects">
+          <div class="tile span-2">
+            <div class="tile-photo"></div>
+            <div class="meta-row">
+              <span class="proj-title">tide-and-tow rebrand</span>
+              <span class="pill">BETA · 2d</span>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-photo"></div>
+            <div class="meta-row">
+              <span class="proj-title">zine 002</span>
+              <span class="pill gray">DRAFT</span>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-photo"></div>
+            <div class="meta-row">
+              <span class="proj-title">audio identity</span>
+              <span class="pill">REVIEW</span>
+            </div>
+          </div>
+          <div class="tile span-2">
+            <div class="tile-photo"></div>
+            <div class="meta-row">
+              <span class="proj-title">Whisper type specimen</span>
+              <span class="pill solid">SHIPPED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Bento:</b> 1 wide + 2 squares + 1 wide. Each tile = thumb + name + status pill.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>Most people aren't <em>between</em> jobs — they're <em>during</em> them. Active projects with status pills (DRAFT, BETA, REVIEW, SHIPPED) make the profile tense-aware. "What I'm shipping today" matters more than "what I shipped 3 years ago," and it gives visitors something current to ask about.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Multi-role / non-linear careers</em> — multiple in-flight threads at once</li>
+          <li><em>Recap of you</em> — but for the present, not just annual</li>
+          <li>Counters "résumé as past tense" with present continuous</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- B. BROUGHT UP FOR ========================================= -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">B · Representation through others</div>
+    <div class="frame-name">Brought up for</div>
+    <div class="frame-tag">Pull-quotes from collaborators. Conversational, not formal endorsements.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Brought up for</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="mega smaller">Said by</div>
+        <div class="b-quotes">
+          <div class="tile span-2 quote">
+            <p>"Maya's the reason our brand finally felt <em>like ours</em>."</p>
+            <div class="by">
+              <div class="avatar"></div>
+              <div class="by-text"><b>Anya · Founder</b><br>Sundays</div>
+            </div>
+          </div>
+          <div class="tile quote">
+            <p>"Reads a brief like she wrote it."</p>
+            <div class="by">
+              <div class="avatar"></div>
+              <div class="by-text">Mike · ECD<br>Pentagram</div>
+            </div>
+          </div>
+          <div class="tile quote">
+            <p>"Patient w/ feedback. Ruthless w/ pixels."</p>
+            <div class="by">
+              <div class="avatar"></div>
+              <div class="by-text">Rosa · Brand<br>Spotify</div>
+            </div>
+          </div>
+          <div class="tile span-2">
+            <div class="label uc" style="margin-bottom:6px;">Tagged for</div>
+            <div class="tags">
+              <span class="pill">brand strategy</span>
+              <span class="pill">leadership</span>
+              <span class="pill">type</span>
+              <span class="pill">patience</span>
+              <span class="pill">storytelling</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Bento:</b> 1 hero quote + 2 squares + 1 wide tag cluster.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>The hardest things to claim about yourself — "good at brand strategy", "patient with feedback", "ruthless about pixels" — read better in someone else's voice. A pull-quote bento hands the mic to collaborators. The "Tagged for" cluster makes it scannable when the visitor doesn't have time to read three quotes.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Profile must represent the member</em> — through others' framing, not just self-claims</li>
+          <li><em>Make profile points-oriented (nudge vs. paragraph)</em> — quotes are nudges</li>
+          <li>Replaces formal LinkedIn endorsements with conversational pull-quotes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- C. SOUND OF ME =========================================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">C · Personality leaks</div>
+    <div class="frame-name">Sound of me</div>
+    <div class="frame-tag">Voice notes + podcast guesting + talks. Audio surface LinkedIn can't do today.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Sound</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="mega smaller">Voice notes</div>
+        <div class="c-stage">
+          <div class="c-wave">
+            <div class="meta"><span>Intro · 0:42</span><span>▶</span></div>
+            <div class="wave"></div>
+            <div class="meta"><span>0:00</span><span>0:42</span></div>
+          </div>
+          <div class="label uc">Podcast guest spots</div>
+          <div class="row-list c-podcast" style="border:1px solid var(--line); border-radius:12px; padding: 0 12px;">
+            <div class="row">
+              <span class="chip-pod"></span>
+              <span class="label-row">Design Matters · ep 412</span>
+              <span class="meta">2026</span>
+            </div>
+            <div class="row">
+              <span class="chip-pod"></span>
+              <span class="label-row">Layouts · ep 88</span>
+              <span class="meta">2025</span>
+            </div>
+            <div class="row">
+              <span class="chip-pod"></span>
+              <span class="label-row">It's Nice That Pod · ep 43</span>
+              <span class="meta">2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Stack:</b> waveform card + podcast row list.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>LinkedIn today is silent. A 42-second voicenote + podcast guesting + speaking clips give the profile a literal voice — and a register (casual, considered, performative) that text simply can't carry. You learn whether someone is <em>fun to be in a meeting with</em> in 10 seconds of audio.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Personality leaks</em> — voice is the most direct</li>
+          <li><em>Profile content allows for representing nuance</em></li>
+          <li>LinkedIn structurally can't do this today — biggest differentiation lever in the deck</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- D. WHAT GOT ME HERE ====================================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">D · Intellectual fingerprint</div>
+    <div class="frame-name">Brain food</div>
+    <div class="frame-tag">Books, podcasts, designers Maya follows. Influences instead of bullet-list bio.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Influences</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="mega smaller">Brain food</div>
+        <div class="label uc" style="margin-bottom:6px;">Reading right now</div>
+        <div class="d-grid" style="margin-bottom: 10px;">
+          <div class="d-cell">A Pattern Language</div>
+          <div class="d-cell">Deep Work</div>
+          <div class="d-cell">Tomato Tomato</div>
+          <div class="d-cell">The Right It</div>
+          <div class="d-cell">Salt Fat Acid</div>
+          <div class="d-cell">The Creative Act</div>
+        </div>
+        <div class="label uc" style="margin-bottom:6px;">Following</div>
+        <div style="display:flex; gap: -6px; align-items: center;">
+          <div class="avatar lg" style="margin-right:-8px;"></div>
+          <div class="avatar lg" style="margin-right:-8px;"></div>
+          <div class="avatar lg" style="margin-right:-8px;"></div>
+          <div class="avatar lg" style="margin-right:-8px;"></div>
+          <div class="avatar lg" style="margin-right:-8px;"></div>
+          <span class="label" style="margin-left:12px;">+24</span>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Bento:</b> 3-col 2-row book grid + avatar pile.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>Reading list + influences = intellectual fingerprint. Two designers who read the same six books are more similar than two who share a job title. This slide replaces "skills tags" with provenance — what someone is actively consuming says more about their thinking than any keyword cloud.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Profile must represent the member</em> — beyond résumé claims</li>
+          <li><em>Personality leaks</em> — what she's <em>consuming</em>, not just producing</li>
+          <li><em>Make profile points-oriented (nudge vs. paragraph)</em> — books over bullets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- E. OPEN TO =============================================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">E · Per-section CTA</div>
+    <div class="frame-name">Open to</div>
+    <div class="frame-tag">Closing booking + DM moment. Calendar peek, ask-me-about tags, hourly rate.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Open to</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="mega smaller">Let's talk</div>
+        <div class="e-stage">
+          <div class="e-cta">
+            <div class="e-cta-title">Book 30 min →</div>
+            <div class="e-cta-sub">Free for the next 2 weeks · this month only</div>
+          </div>
+          <div class="label uc">This week</div>
+          <div class="cal">
+            <div class="d head">M</div><div class="d head">T</div><div class="d head">W</div><div class="d head">T</div><div class="d head">F</div><div class="d head">S</div><div class="d head">S</div>
+            <div class="d on">5</div><div class="d on">6</div><div class="d">7</div><div class="d on">8</div><div class="d">9</div><div class="d">10</div><div class="d">11</div>
+          </div>
+          <div class="label uc">Ask me about</div>
+          <div class="tags">
+            <span class="pill">brand systems</span>
+            <span class="pill">type</span>
+            <span class="pill">launch decks</span>
+            <span class="pill">hiring</span>
+            <span class="pill">moving to NY</span>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Stack:</b> primary CTA → calendar peek → tags.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>Profiles too often end without a verb. This slide is the ask — book 30 min, this week's calendar peek, ask-me-about tags. Closes the visit with intent, not with "Connect" being the only action available. Visitors who scrolled the whole profile have earned the right to act on what they read.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Every section needs a CTA</em> — direct implementation as the closing slide</li>
+          <li><em>Solve for casual-side personalized summarization + navigation</em></li>
+          <li>Anti-Connect-as-only-verb — gives the visit a destination</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- F. WRAPPED 2026 ========================================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">F · Recap of you</div>
+    <div class="frame-name">Wrapped 2026</div>
+    <div class="frame-tag">Annual snapshot moment. Big numbers, top picks, who/where/what.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Wrapped</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="f-headline">2026<br>so far</div>
+        <div class="label uc" style="margin: 4px 0 8px;">Maya Solano · year in pixels</div>
+        <div class="f-stats">
+          <div class="f-stat">
+            <div class="f-stat-label">Projects shipped</div>
+            <div class="f-stat-num lg">47</div>
+          </div>
+          <div class="f-stat">
+            <div class="f-stat-label">Cities lived in</div>
+            <div class="f-stat-num lg">3</div>
+          </div>
+          <div class="f-stat span-2">
+            <div class="f-stat-label">Biggest skill jump</div>
+            <div class="f-stat-num">Type design</div>
+          </div>
+          <div class="f-stat">
+            <div class="f-stat-label">Top track</div>
+            <div style="font-size:13px; font-weight:500; line-height:1.2;">Espresso<br><span style="font-size:10px; color:var(--ink-3); font-weight:400;">Sabrina C.</span></div>
+          </div>
+          <div class="f-stat">
+            <div class="f-stat-label">Top read</div>
+            <div style="font-size:13px; font-weight:500; line-height:1.2;">A Pattern<br>Language</div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Layout:</b> oversize headline + 2-col stat bento, span-2 hero stat.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>Annual ceremonial moment. Big numbers + top picks make the profile snapshot at-a-glance. Borrows Spotify Wrapped's "feel a year" energy — a pattern members already love. Punctuates a long profile with a quick gestalt that's shareable as an artifact in itself.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Make profile recap of you / better recap of you</em> — direct quote from doc</li>
+          <li><em>Pinterest-style insight for you at the top</em></li>
+          <li>Punctuates a long profile with a quick gestalt</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-divider">
+  <div>
+    <div class="stage-eyebrow">Stage 3 / Vision</div>
+    <div class="stage-title">Bigger swings</div>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- ========================================================== -->
+  <!-- G · YEAR IN PIXELS ======================================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">G · Recap of you</div>
+    <div class="frame-name">Year in pixels</div>
+    <div class="frame-tag">365-day grid colored by activity. Wrapped meets Year-in-pixels journaling. Profile-as-canvas.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Year</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="g-mega">2026</div>
+        <div class="g-sub">342 active days · 23 ships · 12 cities</div>
+        <div class="g-cal" id="g-cal"></div>
+        <div class="g-legend">
+          <span><span class="dot" style="background: var(--ink); opacity:1;"></span>Shipped</span>
+          <span><span class="dot" style="background: var(--ink); opacity:0.65;"></span>Sketched</span>
+          <span><span class="dot" style="background: var(--ink); opacity:0.4;"></span>Wrote</span>
+          <span><span class="dot" style="background: var(--ink-3); opacity:0.7;"></span>Travelled</span>
+          <span><span class="dot" style="background: var(--ink-4); opacity:0.4;"></span>Quiet</span>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Layout:</b> 13-col × ~28-row grid → ~365 cells, each colored by primary activity. <b>Inspo:</b> Year-in-pixels habit trackers + Spotify Wrapped.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>Recap-of-you, but ambient. 365 cells colored by daily activity show consistency, intensity, and rhythm at a glance — without a single chart label. Each cell taps to that day's artifacts (sketches, talks, reads). Counter to over-curated highlight reels: this shows the texture of a year, not just the wins.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Recap of you / better recap of you</em></li>
+          <li><em>Pinterest-style insight at top</em> — dense visual that earns its space</li>
+          <li>Density that respects the reader's time — ambient, not overwhelming</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- O · CAREER ROUTES (transit map) =========================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">O · Multi-role / non-linear</div>
+    <div class="frame-name">Career as a route map</div>
+    <div class="frame-tag">Three parallel "lines" instead of a linear timeline. Stations = roles. Transfers where threads converge.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Career</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="o-stage">
+          <div class="o-mega">Routes</div>
+          <div class="o-map">
+            <!-- 3 vertical lines -->
+            <div class="o-line l1"></div>
+            <div class="o-line l2 dotted"></div>
+            <div class="o-line l3"></div>
+            <!-- stations + year markers -->
+            <div class="o-station solid" style="top: 8%; left: 22%;"></div>
+            <div class="o-yr" style="top: 8%;">2018<span class="label">RISD</span></div>
+
+            <div class="o-station" style="top: 22%; left: 22%;"></div>
+            <div class="o-station solid" style="top: 22%; left: 66%;"></div>
+            <div class="o-yr" style="top: 22%;">2020<span class="label">Pentagram intern</span></div>
+
+            <div class="o-station transfer" style="top: 38%; left: 44%;"></div>
+            <div class="o-yr" style="top: 38%;">2022<span class="label">first zine ↔ talk</span></div>
+
+            <div class="o-station" style="top: 52%; left: 22%;"></div>
+            <div class="o-station solid" style="top: 52%; left: 66%;"></div>
+            <div class="o-yr" style="top: 52%;">2024<span class="label">Spotify · podcast guest</span></div>
+
+            <div class="o-station solid" style="top: 70%; left: 22%;"></div>
+            <div class="o-yr" style="top: 70%;">2025<span class="label">Whisper Studio</span></div>
+
+            <div class="o-station transfer" style="top: 86%; left: 44%;"></div>
+            <div class="o-yr" style="top: 86%;">2026<span class="label">Y2K beta · talks</span></div>
+          </div>
+          <div class="o-legend">
+            <span><span class="swatch" style="background: var(--ink);"></span>Brand design</span>
+            <span><span class="swatch" style="background: repeating-linear-gradient(to right, var(--ink) 0 2px, transparent 2px 4px);"></span>Writing / talks</span>
+            <span><span class="swatch" style="background: var(--ink);"></span>Side studio</span>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Pattern:</b> transit-map. Three lines (design / writing / studio). Stations = roles, transfer hubs = moments where threads merge (e.g., "first zine became a talk").</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>The transit-map metaphor flips the linear timeline on its side. Three parallel lines (design / writing / studio) with stations and transfer hubs lets the reader pick the thread that matters to <em>them</em> — and see that the threads cross. Maya isn't a job-then-job-then-job; she's three coexisting practices that occasionally converge.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>"Profile is designed for one job, one title, a relatively linear career"</em> — direct counter, the doc's biggest critique</li>
+          <li><em>Allow you to give multiple jobs the same level of importance</em></li>
+          <li><em>Profile content allows for representing nuance</em> — the visual itself argues for non-linearity</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- P · PROFILE AS FEED ====================================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">P · Profiles as content type</div>
+    <div class="frame-name">From Maya / a feed</div>
+    <div class="frame-tag">Profile = vertical scroll of varied content cards (quote, sketch, audio, project, link). Browseable like a story.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">From Maya</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="p-mega">Lately</div>
+        <div class="p-feed">
+          <div class="p-card dark">
+            <div class="p-eyebrow">Manifesto · pinned</div>
+            <div class="p-quote">"Brand is the residue of decisions. The brief is just where they start."</div>
+            <div class="p-meta">— a thought, this week</div>
+          </div>
+          <div class="p-card">
+            <div class="p-eyebrow">Process · 2d ago</div>
+            <div class="p-quote">14 logo studies for tide-and-tow.</div>
+            <div class="p-thumb"></div>
+          </div>
+          <div class="p-card">
+            <div class="p-eyebrow">Voice · 3d ago</div>
+            <div class="p-quote">On reading briefs out loud.</div>
+            <div class="p-wave"></div>
+            <div class="p-meta">▸ 1:24</div>
+          </div>
+          <div class="p-card">
+            <div class="p-eyebrow">Read · 5d ago</div>
+            <div class="p-quote">Book highlight: "The first sketch is for nobody."</div>
+            <div class="p-meta">A Pattern Language · pg 47</div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Pattern:</b> heterogeneous card stack — manifesto (dark hero) → process pic → voice memo → reading highlight.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>Profile becomes a heterogeneous content stack — manifestos, process pics, voice memos, reading highlights. Browseable like a TikTok carousel, not a static CV. The most direct read of the doc's "profiles as content" thesis: visiting Maya's profile becomes an act of <em>consumption</em>, the way visiting a creator's TikTok page is.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>"Profiles, not posts, will become the richest content in our knowledge marketplace"</em> — direct quote from doc</li>
+          <li><em>Profiles as content type to feed</em></li>
+          <li><em>Immersive profile browsing experience</em> — feed-like consumption surface</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- Q · NOW (immersive presence) ============================= -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">Q · Live profile / presence</div>
+    <div class="frame-name">Now</div>
+    <div class="frame-tag">Immersive presence layer. Soft gradient, big avatar, single declarative status. Calmer than a feed.</div>
+    <div class="phone">
+      <div class="q-imm-bg"></div>
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Now</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="q-stage">
+          <div class="q-live">Live · 2 min ago</div>
+          <div class="q-avatar"></div>
+          <div class="q-name">Maya Solano</div>
+          <div class="q-action">Sketching at her desk</div>
+          <div class="q-where">Brooklyn · headphones on</div>
+          <div class="q-avail"><span>Free in</span><span class="arrow">47 min →</span></div>
+          <div class="q-feed">
+            <div class="q-row"><span class="when">9:30</span><span class="what">Walked into a brand review</span></div>
+            <div class="q-row"><span class="when">9:18</span><span class="what">"Espresso" · 4th replay</span></div>
+            <div class="q-row"><span class="when">8:55</span><span class="what">Saved 6 to Are.na</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Pattern:</b> soft gradient bg + 96px avatar with halo + single declarative status sentence + activity feed in a frosted card. Live dot under avatar.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>A profile that's actually alive. Soft gradient + halo'd avatar + a single declarative status ("Sketching at her desk") makes the profile feel like a <em>present-tense human</em>, not a frozen résumé. The countdown to "free in 47 min" turns visiting into intent — instead of leaving a "let's connect" note, you can act on the moment.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Profile must represent the member</em> — present, not past tense</li>
+          <li><em>Every section needs a CTA</em> — availability is the most direct CTA</li>
+          <li>Counter to the frozen-profile problem; profile as live surface</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- M · QUANTIFIED CREATIVE ================================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">M · Pinterest-style insight</div>
+    <div class="frame-name">By the numbers</div>
+    <div class="frame-tag">Quantified-self for creative work. Hours of focus, sketches drawn, words written, talks given.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Stats</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="m-mega">By the numbers</div>
+        <div class="label uc" style="margin-bottom:8px;">This month</div>
+        <div class="m-stat-grid">
+          <div class="m-stat">
+            <div class="m-stat-label">Hours of deep focus</div>
+            <div class="m-stat-num">82</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-label">Sketches drawn</div>
+            <div class="m-stat-num">214</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-label">Words written</div>
+            <div class="m-stat-num">11,402</div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-label">Talks given</div>
+            <div class="m-stat-num">3</div>
+          </div>
+        </div>
+        <div class="m-chart">
+          <div class="m-chart-label">Focus hours / day · last 7</div>
+          <div class="m-chart-bars">
+            <div class="bar" style="height:30%"></div>
+            <div class="bar" style="height:60%"></div>
+            <div class="bar" style="height:80%"></div>
+            <div class="bar" style="height:35%"></div>
+            <div class="bar" style="height:55%"></div>
+            <div class="bar" style="height:90%"></div>
+            <div class="bar" style="height:70%"></div>
+          </div>
+          <div class="m-chart-axis"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        </div>
+        <div class="m-streak">▲ 12-day journaling streak</div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Pattern:</b> 4-stat bento + 7-day bar chart + streak chip. <b>Inspo:</b> fitness app dashboards (Strava / Apple Health).</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>Quantified-self for creative work. 82 hours of focus, 214 sketches, 11k words, 3 talks. The 7-day bar chart shows rhythm; the streak chip celebrates consistency. Borrows the visual language of fitness apps to make creative output legible — replaces "skills tags" with measurable behavior.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Pinterest-style insight at top</em> — for creative output instead of physical activity</li>
+          <li><em>Recap of you</em> — at month granularity</li>
+          <li>Counter to "self-reported skills tags" with measurable, recurring activity</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- J · RECEIPTS (process artifacts) ========================= -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">J · Show what résumé hides</div>
+    <div class="frame-name">Receipts</div>
+    <div class="frame-tag">Sketches, drafts, screenshots — the messy in-between. Polaroid stack, not a portfolio.</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd">Receipts</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="j-mega">Behind it</div>
+        <div class="label uc" style="margin-bottom:8px;">Process · 30 days</div>
+        <div class="j-grid">
+          <div class="j-card tilt-l"><div class="photo"></div><div class="cap">Logo studies · t&amp;t</div></div>
+          <div class="j-card span-2 tilt-r"><div class="photo"></div><div class="cap">Annotated brief · Whisper</div></div>
+          <div class="j-card tilt-r"><div class="photo"></div><div class="cap">Type sample, draft 4</div></div>
+          <div class="j-card tilt-l"><div class="photo"></div><div class="cap">Notebook · Tue</div></div>
+          <div class="j-card"><div class="photo"></div><div class="cap">Color sketch</div></div>
+          <div class="j-card span-2"><div class="photo"></div><div class="cap">Storyboard · zine 002</div></div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div class="cta-ask">ask about this…</div>
+        <div class="cta-connect">+</div>
+      </div>
+    </div>
+    <div class="spec"><b>Pattern:</b> polaroid-style cards with slight rotation, mix of square + wide tiles.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>Polaroid-stack of the messy in-between work — sketches, drafts, notebook scans, screenshots. What résumés hide. The slight rotation hints "this is back-of-house, not the gallery wall." Shipped portfolios are everywhere; the in-progress mess is what's missing — and it's where craft actually lives.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Profile must represent the member</em> — process is part of identity</li>
+          <li><em>Personality leaks</em> — handwriting, sketchbooks, draft 4 of 7</li>
+          <li>Counters "polished portfolio only" with the texture of how the work happens</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section-divider">
+  <div>
+    <div class="stage-eyebrow">Stage 4 / Agent flow</div>
+    <div class="stage-title">Tap "Ask about me" →</div>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- ========================================================== -->
+  <!-- R · ASK MAYA AI (chat sheet) ============================= -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">R · Agent surface</div>
+    <div class="frame-name">Ask Maya AI</div>
+    <div class="frame-tag">Tap "Ask about me" → chat sheet over profile. SuperMe-style: text + voice + suggested prompt chips.</div>
+    <div class="phone">
+      <div class="r-imm-bg"></div>
+      <div class="status"><span>9:41</span><span class="right">●●●</span></div>
+      <div class="chrome">
+        <div class="fab">‹</div>
+        <div class="dd" style="border-color: var(--ink); background: var(--bg);">Maya AI ✶</div>
+        <div class="fab">⋯</div>
+      </div>
+      <div class="body">
+        <div class="r-stage">
+          <div class="r-profile-strip">
+            <div class="r-avatar-md"></div>
+            <div style="flex:1;">
+              <div class="r-name">Maya Solano</div>
+              <div class="r-role">Brand Designer · Whisper Studio</div>
+              <div class="r-stats">
+                <span class="r-stat-pill"><span class="ic">✶</span>122 insights</span>
+                <span><b>6</b> followers</span>
+                <span><b>4</b> mutuals</span>
+              </div>
+            </div>
+          </div>
+          <div class="r-card">
+            <div class="r-card-head">
+              <div class="r-card-title"><span class="ic">◐</span>Chat</div>
+              <div class="ic" style="color: var(--ink-3);">≡</div>
+            </div>
+            <div class="r-input">
+              <span class="ph">Ask Maya AI anything</span>
+              <div class="r-input-row">
+                <span class="plus">+</span>
+                <span class="r-voice-btn">≋ Voice</span>
+              </div>
+            </div>
+            <div class="r-chips">
+              <span class="r-chip"><span class="ic">✶</span>Ask about me</span>
+              <span class="r-chip"><span class="ic">⌘</span>Learn from my insights</span>
+            </div>
+            <div class="r-section">
+              <div class="r-section-title"><span class="star">✦</span>Get started with Maya AI</div>
+              <div class="r-getlist">
+                <div class="row">
+                  <div class="ic-sq"></div>
+                  <div class="col"><b>What's she like to work with?</b><span>From people she's collaborated with.</span></div>
+                  <div>›</div>
+                </div>
+                <div class="row">
+                  <div class="ic-sq"></div>
+                  <div class="col"><b>How does she think about brand?</b><span>Her POV, her writing, her reading.</span></div>
+                  <div>›</div>
+                </div>
+                <div class="row">
+                  <div class="ic-sq"></div>
+                  <div class="col"><b>Walk me through Y2K Generator.</b><span>Brief → build → result.</span></div>
+                  <div>›</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="spec"><b>Pattern:</b> profile strip (avatar + name + insights pill + mutuals) → chat card (input w/ + and Voice) → suggested prompt chips → "Get started" card list with ai-generated questions.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>A profile is a long document. The agent surface lets a visitor cut through it: "what's she like to work with?" gets a synthesized answer drawing from her writing, quotes, projects, and process. The agent isn't a chatbot bolted on; it's the <em>navigation layer</em> for a profile that's grown rich enough to need one. SuperMe-pattern adapted for LinkedIn's profile context.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>"Solve for casual-side personalized summarization + navigation"</em> — direct quote, direct implementation</li>
+          <li><em>Allow you to navigate the section of profile (similar mode of TOC/index)</em></li>
+          <li>Turns "I want to know about Maya" into "ask Maya AI" — replaces blind scroll with conversation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- S · VOICE MODE (immersive call) ========================== -->
+  <!-- ========================================================== -->
+  <div class="frame">
+    <div class="frame-label">S · Voice agent</div>
+    <div class="frame-name">Voice mode</div>
+    <div class="frame-tag">Tap Voice in chat → immersive call. Pastel bg, big halo'd avatar, speaker / mic / end controls.</div>
+    <div class="phone">
+      <div class="s-imm-bg"></div>
+      <div class="status"><span>8:58</span><span class="right">●●●</span></div>
+      <div class="s-cc">CC</div>
+      <div class="body" style="padding: 0; align-items: center;">
+        <div class="s-stage">
+          <div class="s-avatar"></div>
+          <div class="s-name">Maya Solano</div>
+          <div class="s-role">Brand Designer @ Whisper Studio</div>
+          <div class="s-status">Listening<span class="dots"><span></span><span></span><span></span></span></div>
+        </div>
+      </div>
+      <div class="s-controls">
+        <div class="s-ctrl">◔</div>
+        <div class="s-ctrl">●</div>
+        <div class="s-ctrl end">✕</div>
+      </div>
+    </div>
+    <div class="spec"><b>Pattern:</b> full-bleed pastel gradient bg, 130px halo'd avatar + name + role + listening dots, three control buttons (speaker / mic / end-call). CC toggle top-right.</div>
+    <div class="rationale">
+      <div class="rat-block">
+        <div class="rat-eyebrow">The idea</div>
+        <p>Voice-first agent interaction. Big halo'd avatar + listening dots = ambient AI presence, not a chat thread. Visitors talk <em>to</em> Maya's AI like calling a friend who answered. The pastel gradient + breathing rings + minimal chrome signal "this is a moment, not a feed" — and it's the biggest "LinkedIn structurally can't do this today" beat in the entire deck.</p>
+      </div>
+      <div class="rat-block">
+        <div class="rat-eyebrow">Doc reconciliation</div>
+        <ul>
+          <li><em>Personality leaks</em> — voice is the most direct channel</li>
+          <li><em>Solve for casual-side personalized summarization + navigation</em> — voice as the interface</li>
+          <li><em>Profiles as content</em> — the agent is the <em>consumption layer</em> for the profile</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Year-in-pixels grid generation: 13 cols x 28 rows ≈ 364 cells.
+  (function () {
+    const cal = document.getElementById("g-cal");
+    if (!cal) return;
+    let seed = 7;
+    const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const buckets = ["", "k1", "k2", "k3", "k4", "", "", "k4", ""]; // weighted toward "quiet"
+    const cells = 13 * 28;
+    let html = "";
+    for (let i = 0; i < cells; i++) {
+      const r = rand();
+      let cls = "";
+      if (r < 0.04) cls = "k1";
+      else if (r < 0.16) cls = "k2";
+      else if (r < 0.30) cls = "k3";
+      else if (r < 0.40) cls = "k4";
+      html += `<div class="cell ${cls}"></div>`;
+    }
+    cal.innerHTML = html;
+  })();
+</script>
+
+</body>
+</html>
